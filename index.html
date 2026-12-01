@@ -24,11 +24,10 @@
             voldBg: '#0E100E',
             voldCard: '#161A16',
             voldCardAlt: '#1C211C',
-            voldBorder: '#2A3229',
             voldOlive: '#3E5932',
             voldSage: '#6E9B5B',
             voldCream: '#F3EFE0',
-            voldStone: '#A8A69B',
+            voldMuted: '#A3AA9E',
             voldCrust: '#D49A3A',
           }
         }
@@ -55,19 +54,19 @@
     }
     .vold-surface {
       background-color: #161A16;
-      border: 1px solid #2A3229;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(243, 239, 224, 0.10);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
     .vold-subsurface {
       background-color: #1C211C;
-      border: 1px solid #2A3229;
+      border: 1px solid rgba(243, 239, 224, 0.10);
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
     .vold-subsurface:hover {
-      border-color: #3E5932;
+      border-color: rgba(110, 155, 91, 0.45);
     }
     .progress-fill {
-      transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
     /* Custom Scrollbar */
     ::-webkit-scrollbar {
@@ -99,10 +98,13 @@
       .no-print {
         display: none !important;
       }
+      header {
+        position: static !important;
+      }
       .report-section {
         display: block !important;
         opacity: 1 !important;
-        margin-bottom: 18px !important;
+        margin-bottom: 20px !important;
         break-inside: avoid;
       }
       .vold-surface, .vold-subsurface {
@@ -119,7 +121,7 @@
 
   <!-- Toast Feedback -->
   <div id="toast" class="no-print fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-    <div class="bg-[#1C211C] text-[#F3EFE0] px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-xs font-medium border border-[#6E9B5B]/40">
+    <div class="bg-[#1C211C] text-[#F3EFE0] px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-xs font-medium border border-[#6E9B5B]/45">
       <span class="w-2 h-2 rounded-full bg-[#6E9B5B]"></span>
       <span id="toast-message">Tampilan diperbarui.</span>
     </div>
@@ -128,21 +130,20 @@
   <!-- ======================================================================= -->
   <!-- BRAND IDENTITY HEADER                                                   -->
   <!-- ======================================================================= -->
-  <header class="bg-[#0E100E]/95 backdrop-blur-md border-b border-[#2A3229] sticky top-0 z-30">
+  <header class="bg-[#0E100E]/95 backdrop-blur-md border-b border-[#F3EFE0]/10 sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
 
-        <!-- Left: Vold Artisan Emblem + Title + Subtitle -->
+        <!-- Left: Vold Artisan 3-Tier Emblem + Title + Meta -->
         <div class="flex items-start sm:items-center gap-4">
-          <!-- Custom Crisp SVG Emblem: Circular Forest Olive Badge (#3E5932) + 3-Tier Oat-Cream (#F3EFE0) Organic Sprout/Wheat/Croissant Mark -->
-          <div class="w-14 h-14 rounded-full bg-[#3E5932] border-2 border-[#6E9B5B]/45 flex items-center justify-center shrink-0 shadow-lg" aria-label="Vold Artisan Emblem">
+          <div class="w-14 h-14 rounded-full bg-[#3E5932] border-2 border-[#6E9B5B]/50 flex items-center justify-center shrink-0 shadow-lg" aria-label="Vold Artisan Emblem">
             <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Top Organic Sprout / Wheat Ears -->
+              <!-- Tier 1: Organic Sprout / Wheat Ears -->
               <path d="M31 24C25.5 23.5 19.5 19.5 18.5 14C24 13.5 29.8 17.2 31 24Z" fill="#F3EFE0"/>
               <path d="M33 24C38.5 23.5 44.5 19.5 45.5 14C40 13.5 34.2 17.2 33 24Z" fill="#F3EFE0"/>
-              <!-- Middle Laminated Croissant / Sourdough Loaf Tier -->
+              <!-- Tier 2: Laminated Sourdough / Pastry Loaf -->
               <path d="M21 32.5C21 29.2 25.8 27 32 27C38.2 27 43 29.2 43 32.5C43 35.8 38.2 37.5 32 37.5C25.8 37.5 21 35.8 21 32.5Z" fill="#F3EFE0"/>
-              <!-- Base Organic Hearth / Dough Tier -->
+              <!-- Tier 3: Artisanal Hearth Base -->
               <path d="M25.5 43.5C25.5 41 28.4 39.5 32 39.5C35.6 39.5 38.5 41 38.5 43.5C38.5 46.2 35.6 48.5 32 48.5C28.4 48.5 25.5 46.2 25.5 43.5Z" fill="#F3EFE0"/>
             </svg>
           </div>
@@ -150,32 +151,32 @@
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#D49A3A]">
-                Monthly Performance Report • November 2026
+                1–30 November 2026 (vs Baseline Oktober 2026)
               </span>
-              <span class="hidden sm:inline text-[#2A3229]">|</span>
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#3E5932]/30 text-[#F3EFE0] border border-[#6E9B5B]/35">
-                Nurture community with organic, tasty pastries! • Halal • Zero-waste
+              <span class="hidden sm:inline text-[#F3EFE0]/20">|</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#3E5932]/35 text-[#F3EFE0] border border-[#6E9B5B]/40">
+                Batam's #1 Quality Sourdough • Halal • Zero-waste
               </span>
             </div>
             <h1 class="font-editorial text-xl sm:text-2xl font-semibold text-[#F3EFE0] tracking-tight leading-snug">
-              Laporan Performa Digital — Vold Artisan
+              Monthly Performance Report — Vold Artisan (November 2026)
             </h1>
-            <p class="text-xs text-[#A8A69B]">
-              Vold Artisan • Batam's #1 Quality Sourdough • Ruko FC Purimas 2, Batam Kota <span class="text-[#6E9B5B] font-medium ml-1">(Disusun oleh Pertiwi Digital Studio)</span>
+            <p class="text-xs text-[#A3AA9E]">
+              Disusun oleh <strong class="text-[#6E9B5B] font-semibold">Pertiwi Digital Studio</strong> untuk <strong class="text-[#F3EFE0] font-medium">Manajemen Vold Artisan</strong> • Ruko FC Purimas 2, Belian, Batam Kota, Batam
             </p>
           </div>
         </div>
 
-        <!-- Right: Full Report View Toggle + Print / Save PDF Button -->
+        <!-- Right: View Switch ("Semua Bagian / Full Report" vs "Per Slide") + Print / Save PDF -->
         <div class="no-print flex flex-wrap items-center gap-2.5 self-start lg:self-center">
-          <button id="toggle-full-view-btn" onclick="toggleFullReportView()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#1C211C] text-[#F3EFE0] border border-[#2A3229] hover:border-[#6E9B5B] transition">
+          <button id="toggle-full-view-btn" onclick="toggleFullReportView()" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-[#1C211C] text-[#F3EFE0] border border-[#F3EFE0]/15 hover:border-[#6E9B5B] transition">
             <svg class="w-3.5 h-3.5 text-[#6E9B5B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
-            <span id="full-view-label">All Sections / Full Report View</span>
+            <span id="full-view-label">Semua Bagian / Full Report</span>
           </button>
 
-          <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-[#3E5932] text-[#F3EFE0] border border-[#6E9B5B]/50 hover:bg-[#4A6A3C] transition shadow-lg">
+          <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#3E5932] text-[#F3EFE0] border border-[#6E9B5B]/50 hover:bg-[#4A6A3C] transition shadow-lg">
             <svg class="w-3.5 h-3.5 text-[#F3EFE0]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
             </svg>
@@ -185,41 +186,41 @@
       </div>
 
       <!-- =================================================================== -->
-      <!-- 1. TOP CONTROL BAR: PRESENTATION TABS & WEEKLY FILTER PILLS         -->
+      <!-- NAVIGATION TABS (01–04) & WEEKLY FILTER PILLS                       -->
       <!-- =================================================================== -->
-      <div class="no-print mt-4 pt-3.5 border-t border-[#2A3229] flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
-        <!-- Presentation Section Navigation Tabs -->
+      <div class="no-print mt-4 pt-3.5 border-t border-[#F3EFE0]/10 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+        <!-- 4 Main Presentation Section Tabs -->
         <nav class="flex flex-wrap items-center gap-1.5" aria-label="Navigasi Bagian Laporan">
-          <button id="nav-tab-sec1" onclick="selectSection('sec1')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-[#3E5932] text-[#F3EFE0] border border-[#6E9B5B]/50">
-            01 • Ringkasan Eksekutif
+          <button id="nav-tab-sec1" onclick="selectSection('sec1')" class="px-3 py-2 rounded-xl text-xs font-semibold transition bg-[#3E5932] text-[#F3EFE0] border border-[#6E9B5B]/50">
+            01 Intisari Capaian &amp; Ringkasan Kanal
           </button>
-          <button id="nav-tab-sec2" onclick="selectSection('sec2')" class="px-3 py-1.5 rounded-xl text-xs font-medium transition bg-[#161A16] text-[#A8A69B] border border-[#2A3229] hover:text-[#F3EFE0] hover:border-[#3E5932]">
-            02 • Realisasi Konten (52%) &amp; Sosial Media
+          <button id="nav-tab-sec2" onclick="selectSection('sec2')" class="px-3 py-2 rounded-xl text-xs font-medium transition bg-[#161A16] text-[#A3AA9E] border border-[#F3EFE0]/10 hover:text-[#F3EFE0] hover:border-[#3E5932]">
+            02 Performa Mingguan &amp; Grafik Tren
           </button>
-          <button id="nav-tab-sec3" onclick="selectSection('sec3')" class="px-3 py-1.5 rounded-xl text-xs font-medium transition bg-[#161A16] text-[#A8A69B] border border-[#2A3229] hover:text-[#F3EFE0] hover:border-[#3E5932]">
-            03 • Local SEO &amp; Reputasi Google
+          <button id="nav-tab-sec3" onclick="selectSection('sec3')" class="px-3 py-2 rounded-xl text-xs font-medium transition bg-[#161A16] text-[#A3AA9E] border border-[#F3EFE0]/10 hover:text-[#F3EFE0] hover:border-[#3E5932]">
+            03 Realisasi Konten (52%) &amp; Konten Terbaik
           </button>
-          <button id="nav-tab-sec4" onclick="selectSection('sec4')" class="px-3 py-1.5 rounded-xl text-xs font-medium transition bg-[#161A16] text-[#A8A69B] border border-[#2A3229] hover:text-[#F3EFE0] hover:border-[#3E5932]">
-            04 • Fokus &amp; Rencana Desember 2026
+          <button id="nav-tab-sec4" onclick="selectSection('sec4')" class="px-3 py-2 rounded-xl text-xs font-medium transition bg-[#161A16] text-[#A3AA9E] border border-[#F3EFE0]/10 hover:text-[#F3EFE0] hover:border-[#3E5932]">
+            04 Fokus &amp; Rencana Kerja Desember 2026
           </button>
         </nav>
 
         <!-- Weekly Filter Pills -->
         <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter Periode Mingguan">
-          <span class="text-[11px] font-medium text-[#A8A69B] mr-1">Periode:</span>
-          <button id="week-pill-FULL" onclick="selectWeekFilter('FULL')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition bg-[#D49A3A] text-[#0E100E]">
+          <span class="text-[11px] font-medium text-[#A3AA9E] mr-1">Filter Periode:</span>
+          <button id="week-pill-FULL" onclick="selectWeekFilter('FULL')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition bg-[#D49A3A] text-[#0E100E]">
             Full Nov 2026
           </button>
-          <button id="week-pill-W1" onclick="selectWeekFilter('W1')" class="px-2.5 py-1 rounded-lg text-[11px] font-medium transition bg-[#161A16] text-[#A8A69B] border border-[#2A3229] hover:text-[#F3EFE0]">
+          <button id="week-pill-W1" onclick="selectWeekFilter('W1')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition bg-[#161A16] text-[#A3AA9E] border border-[#F3EFE0]/10 hover:text-[#F3EFE0]">
             Minggu 1 (1–7 Nov)
           </button>
-          <button id="week-pill-W2" onclick="selectWeekFilter('W2')" class="px-2.5 py-1 rounded-lg text-[11px] font-medium transition bg-[#161A16] text-[#A8A69B] border border-[#2A3229] hover:text-[#F3EFE0]">
+          <button id="week-pill-W2" onclick="selectWeekFilter('W2')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition bg-[#161A16] text-[#A3AA9E] border border-[#F3EFE0]/10 hover:text-[#F3EFE0]">
             Minggu 2 (8–14 Nov)
           </button>
-          <button id="week-pill-W3" onclick="selectWeekFilter('W3')" class="px-2.5 py-1 rounded-lg text-[11px] font-medium transition bg-[#161A16] text-[#A8A69B] border border-[#2A3229] hover:text-[#F3EFE0]">
+          <button id="week-pill-W3" onclick="selectWeekFilter('W3')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition bg-[#161A16] text-[#A3AA9E] border border-[#F3EFE0]/10 hover:text-[#F3EFE0]">
             Minggu 3 (15–21 Nov)
           </button>
-          <button id="week-pill-W4" onclick="selectWeekFilter('W4')" class="px-2.5 py-1 rounded-lg text-[11px] font-medium transition bg-[#161A16] text-[#A8A69B] border border-[#2A3229] hover:text-[#F3EFE0]">
+          <button id="week-pill-W4" onclick="selectWeekFilter('W4')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition bg-[#161A16] text-[#A3AA9E] border border-[#F3EFE0]/10 hover:text-[#F3EFE0]">
             Minggu 4 (22–30 Nov)
           </button>
         </div>
@@ -233,111 +234,187 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-8">
 
     <!-- ===================================================================== -->
-    <!-- SECTION 01 — RINGKASAN EKSEKUTIF & KPI UTAMA                          -->
+    <!-- SECTION 01 — INTISARI CAPAIAN & RINGKASAN KANAL (NOV VS OKT 2026)     -->
     <!-- ===================================================================== -->
     <section id="section-sec1" class="report-section space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#2A3229] pb-3">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#F3EFE0]/10 pb-3">
         <div>
           <span class="font-metric text-xs font-semibold uppercase tracking-widest text-[#D49A3A]">Bagian 01</span>
           <h2 class="font-editorial text-xl sm:text-2xl font-semibold text-[#F3EFE0] mt-0.5">
-            Ringkasan Eksekutif &amp; KPI Utama (Nov 2026 vs Baseline Okt 2026)
+            Intisari Capaian &amp; Ringkasan Kanal (Nov vs Okt 2026)
           </h2>
         </div>
-        <span id="active-period-indicator" class="font-metric text-xs text-[#6E9B5B] bg-[#161A16] px-3 py-1 rounded-lg border border-[#2A3229]">
-          Menampilkan: Full Nov 2026 (1–30 Nov)
+        <span id="active-period-badge-1" class="font-metric text-xs text-[#6E9B5B] bg-[#161A16] px-3 py-1 rounded-lg border border-[#F3EFE0]/10">
+          Periode Aktif: Full Nov 2026 (1–30 Nov)
         </span>
       </div>
 
-      <!-- 3 Executive Highlight Cards -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <!-- Highlight 1 -->
-        <div class="vold-surface rounded-2xl p-5 border-t-2 border-t-[#6E9B5B] flex flex-col justify-between space-y-3">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6E9B5B]">Pencapaian #01 • Reputasi Lokal</span>
-              <span class="font-metric text-xs font-semibold px-2 py-0.5 rounded bg-[#3E5932]/40 text-[#F3EFE0]">+171,3% Ulasan</span>
-            </div>
-            <h3 class="font-editorial text-lg font-semibold text-[#F3EFE0] leading-snug">
-              Lonjakan Reputasi Google Maps ke 4,9 ★
-            </h3>
-            <p class="text-xs text-[#A8A69B] mt-2 leading-relaxed">
-              Rating naik dari <strong class="text-[#F3EFE0]">4,7 ★ ke 4,9 ★</strong> dengan total <strong class="text-[#F3EFE0]">426 ulasan</strong> (<strong class="text-[#6E9B5B]">+269 ulasan baru</strong> dalam sebulan, tumbuh +171,3%) dan <em>Action Rate</em> meningkat <strong class="text-[#6E9B5B]">+4,3 poin</strong> menjadi <strong class="text-[#F3EFE0]">57,7%</strong>.
-            </p>
-          </div>
-          <div class="pt-2.5 border-t border-[#2A3229] flex items-center justify-between text-[11px] text-[#A8A69B] font-metric">
-            <span>Okt: 157 Ulasan (4,7 ★)</span>
-            <span class="text-[#6E9B5B]">Nov: 426 Ulasan (4,9 ★)</span>
-          </div>
-        </div>
+      <!-- Narrative Executive Summary + 3 Main Achievements -->
+      <div class="vold-surface rounded-2xl p-5 sm:p-6 space-y-5">
+        <p class="text-xs sm:text-sm text-[#A3AA9E] leading-relaxed">
+          Selama November 2026, kehadiran digital <strong class="text-[#F3EFE0]">Vold Artisan</strong> menunjukkan penguatan signifikan pada kepercayaan pelanggan lokal dan kualitas interaksi komunitas. Pada Google Maps, rating toko naik menjadi <strong class="text-[#D49A3A]">4,9 ★</strong> dengan tambahan <strong class="text-[#6E9B5B]">269 ulasan baru (+171,3% dibanding Oktober)</strong> sehingga total ulasan mencapai <strong class="text-[#F3EFE0]">426 ulasan</strong>, disertai pencapaian status <strong class="text-[#6E9B5B]">Verified &amp; Claimed</strong> pada direktori wisata <strong class="text-[#F3EFE0]">Tripadvisor</strong>.
+        </p>
 
-        <!-- Highlight 2 -->
-        <div class="vold-surface rounded-2xl p-5 border-t-2 border-t-[#D49A3A] flex flex-col justify-between space-y-3">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#D49A3A]">Pencapaian #02 • Komunitas Digital</span>
-              <span class="font-metric text-xs font-semibold px-2 py-0.5 rounded bg-[#D49A3A]/20 text-[#D49A3A]">TikTok +12,0%</span>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <!-- Achievement 1 -->
+          <div class="vold-subsurface rounded-xl p-4 border-t-2 border-t-[#D49A3A] space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#D49A3A]">01 • Reputasi &amp; Konversi Lokal</span>
+              <span class="font-metric text-[11px] font-bold px-2 py-0.5 rounded bg-[#D49A3A]/15 text-[#D49A3A]">4,9 ★ (426 Ulasan)</span>
             </div>
-            <h3 class="font-editorial text-lg font-semibold text-[#F3EFE0] leading-snug">
-              Pertumbuhan Komunitas TikTok &amp; Threads
+            <h3 class="font-editorial text-base font-semibold text-[#F3EFE0]">
+              Reputasi Google Maps Tertinggi &amp; Action Rate 57,7%
             </h3>
-            <p class="text-xs text-[#A8A69B] mt-2 leading-relaxed">
-              Followers TikTok tumbuh <strong class="text-[#D49A3A]">+12,0% (492 → 551)</strong> dengan <em>Engagement Rate</em> stabil tinggi di <strong class="text-[#F3EFE0]">3,4%</strong>; Threads tumbuh <strong class="text-[#6E9B5B]">+3,2% (436 → 450)</strong> dengan puncak interaksi pada format cerita proses &amp; polling.
+            <p class="text-xs text-[#A3AA9E] leading-relaxed">
+              Rating naik dari <strong class="text-[#F3EFE0]">4,7 ★ ke 4,9 ★</strong> (+269 ulasan baru / +171,3%), dan <strong class="text-[#6E9B5B]">57,7%</strong> pencari profil Google langsung mengambil tindakan nyata (<strong class="text-[#F3EFE0]">361 klik rute</strong> ke outlet, 15 chat, dan 8 panggilan telepon), serta profil <strong class="text-[#F3EFE0]">Tripadvisor</strong> selesai di-<em>claim</em>.
             </p>
           </div>
-          <div class="pt-2.5 border-t border-[#2A3229] flex items-center justify-between text-[11px] text-[#A8A69B] font-metric">
-            <span>TikTok ER: 3,4%</span>
-            <span class="text-[#D49A3A]">Threads Replies: +45,5%</span>
-          </div>
-        </div>
 
-        <!-- Highlight 3 -->
-        <div class="vold-surface rounded-2xl p-5 border-t-2 border-t-[#F3EFE0]/60 flex flex-col justify-between space-y-3">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#F3EFE0]">Pencapaian #03 • Ritme Produksi</span>
-              <span class="font-metric text-xs font-semibold px-2 py-0.5 rounded bg-[#3E5932]/40 text-[#F3EFE0]">16 / 31 Konten</span>
+          <!-- Achievement 2 -->
+          <div class="vold-subsurface rounded-xl p-4 border-t-2 border-t-[#6E9B5B] space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6E9B5B]">02 • Komunitas Lintas Kanal</span>
+              <span class="font-metric text-[11px] font-bold px-2 py-0.5 rounded bg-[#3E5932]/45 text-[#F3EFE0]">7.838 Pengikut (+80)</span>
             </div>
-            <h3 class="font-editorial text-lg font-semibold text-[#F3EFE0] leading-snug">
-              Fondasi Produksi Konten Baru (52%)
+            <h3 class="font-editorial text-base font-semibold text-[#F3EFE0]">
+              Pertumbuhan Komunitas &amp; Jangkauan 91.107
             </h3>
-            <p class="text-xs text-[#A8A69B] mt-2 leading-relaxed">
-              Seluruh <strong class="text-[#F3EFE0]">16 konten baru</strong> tayang pada paruh kedua November (<strong class="text-[#D49A3A]">Minggu 3 &amp; 4</strong> pasca-penyelarasan materi awal), mencatat laju produksi aktif <strong class="text-[#6E9B5B]">8 konten/minggu</strong> menuju target penuh 31 konten di Desember.
+            <p class="text-xs text-[#A3AA9E] leading-relaxed">
+              Total pengikut lintas platform mencapai <strong class="text-[#F3EFE0]">7.838 pengikut (+80 pengikut baru bersih)</strong> dibanding 7.758 di Oktober, dipimpin pertumbuhan persentase tercepat di <strong class="text-[#6E9B5B]">TikTok +12,0% (+59)</strong> dan <strong class="text-[#6E9B5B]">Threads +4,1% (+18)</strong>.
             </p>
           </div>
-          <div class="pt-2.5 border-t border-[#2A3229] flex items-center justify-between text-[11px] text-[#A8A69B] font-metric">
-            <span>W3: 7 Konten • W4: 9 Konten</span>
-            <span class="text-[#6E9B5B]">Target Des: 31 Konten</span>
+
+          <!-- Achievement 3 -->
+          <div class="vold-subsurface rounded-xl p-4 border-t-2 border-t-[#F3EFE0]/60 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#F3EFE0]">03 • Realisasi Produksi</span>
+              <span class="font-metric text-[11px] font-bold px-2 py-0.5 rounded bg-[#3E5932]/45 text-[#F3EFE0]">16 / 31 Konten (52%)</span>
+            </div>
+            <h3 class="font-editorial text-base font-semibold text-[#F3EFE0]">
+              Realisasi Konten Baru 52% dalam 2 Pekan Aktif
+            </h3>
+            <p class="text-xs text-[#A3AA9E] leading-relaxed">
+              Sebanyak <strong class="text-[#F3EFE0]">16 dari 31 rencana konten (52%)</strong> tayang efektif mulai Minggu 3–4 (16–29 Nov) dengan kualitas interaksi (<em>Engagement Rate</em>) solid di <strong class="text-[#6E9B5B]">Instagram (1,12%)</strong>, <strong class="text-[#6E9B5B]">TikTok (3,44%)</strong>, dan <strong class="text-[#6E9B5B]">Threads (1,72%)</strong>.
+            </p>
           </div>
         </div>
       </div>
 
-      <!-- 6 Main KPI Cards with MoM Deltas & Visual Sparkbars -->
+      <!-- Dynamic KPI Cards Grid (Responds to Weekly Filter) -->
       <div id="kpi-cards-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-        <!-- Rendered dynamically by JS based on selected Week Filter -->
+        <!-- Rendered dynamically by JS -->
       </div>
 
-      <!-- Interactive SVG Weekly Trend Chart -->
+      <!-- Full Channel Comparison Table (Okt 2026 Baseline vs Nov 2026) -->
+      <div class="vold-surface rounded-2xl overflow-hidden">
+        <div class="p-5 sm:p-6 border-b border-[#F3EFE0]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#D49A3A]">Ringkasan Performa Lintas Kanal</span>
+            <h3 class="font-editorial text-lg font-semibold text-[#F3EFE0] mt-0.5">
+              Perbandingan Capaian Oktober 2026 (Baseline) vs November 2026
+            </h3>
+          </div>
+          <span class="font-metric text-xs text-[#A3AA9E]">Total Reach/Views Sosmed Nov: 91.107</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-[13px]">
+            <thead>
+              <tr class="bg-[#1C211C] border-b border-[#F3EFE0]/10 text-[11px] font-semibold uppercase tracking-wider text-[#A3AA9E]">
+                <th class="py-3.5 px-4">Kanal Digital</th>
+                <th class="py-3.5 px-3">Indikator Utama</th>
+                <th class="py-3.5 px-3 text-right">Oktober 2026</th>
+                <th class="py-3.5 px-3 text-right">November 2026</th>
+                <th class="py-3.5 px-4">Hasil &amp; Makna Bisnis</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#F3EFE0]/10 font-metric">
+              <tr class="hover:bg-[#1C211C]/75">
+                <td class="py-3.5 px-4 font-sans font-semibold text-[#F3EFE0]">Google Business Profile</td>
+                <td class="py-3.5 px-3 font-sans text-[#A3AA9E]">Rating &amp; Total Ulasan</td>
+                <td class="py-3.5 px-3 text-right text-[#A3AA9E]">4,7 ★ (157 ulasan)</td>
+                <td class="py-3.5 px-3 text-right font-bold text-[#D49A3A]">4,9 ★ (426 ulasan)</td>
+                <td class="py-3.5 px-4 font-sans text-xs text-[#A3AA9E]"><strong class="text-[#6E9B5B]">+269 ulasan baru (+171,3%)</strong>; memperkuat kepercayaan pengunjung lokal</td>
+              </tr>
+              <tr class="hover:bg-[#1C211C]/75">
+                <td class="py-3.5 px-4 font-sans font-semibold text-[#F3EFE0]">Konversi Google Maps</td>
+                <td class="py-3.5 px-3 font-sans text-[#A3AA9E]">Tindakan Pelanggan</td>
+                <td class="py-3.5 px-3 text-right text-[#A3AA9E]">504 aksi (53,4%)</td>
+                <td class="py-3.5 px-3 text-right font-bold text-[#6E9B5B]">384 aksi (57,7%)</td>
+                <td class="py-3.5 px-4 font-sans text-xs text-[#A3AA9E]">Efisiensi konversi naik <strong class="text-[#6E9B5B]">+4,3 poin</strong> (361 klik rute, 15 chat, 8 telepon dari 665 views)</td>
+              </tr>
+              <tr class="hover:bg-[#1C211C]/75">
+                <td class="py-3.5 px-4 font-sans font-semibold text-[#F3EFE0]">Tripadvisor <span class="text-[11px] font-normal text-[#A3AA9E] block">Direktori Wisata</span></td>
+                <td class="py-3.5 px-3 font-sans text-[#A3AA9E]">Status Kepemilikan</td>
+                <td class="py-3.5 px-3 text-right font-sans text-[#A3AA9E]">Belum diklaim</td>
+                <td class="py-3.5 px-3 text-right"><span class="inline-block px-2 py-0.5 rounded bg-[#3E5932]/50 text-[#6E9B5B] font-semibold text-xs">Verified &amp; Claimed</span></td>
+                <td class="py-3.5 px-4 font-sans text-xs text-[#A3AA9E]">Profil resmi selesai di-<em>claim</em> &amp; terverifikasi sebagai kanal akuisisi wisatawan</td>
+              </tr>
+              <tr class="hover:bg-[#1C211C]/75">
+                <td class="py-3.5 px-4 font-sans font-semibold text-[#F3EFE0]">Instagram <span class="text-[11px] font-normal text-[#A3AA9E] block">@vold.artisan</span></td>
+                <td class="py-3.5 px-3 font-sans text-[#A3AA9E]">Jangkauan &amp; Pengikut</td>
+                <td class="py-3.5 px-3 text-right text-[#A3AA9E]">69.449 / 6.830</td>
+                <td class="py-3.5 px-3 text-right font-bold text-[#F3EFE0]">52.936 / 6.833</td>
+                <td class="py-3.5 px-4 font-sans text-xs text-[#A3AA9E]"><strong class="text-[#6E9B5B]">+3 pengikut baru</strong>; ER <strong class="text-[#6E9B5B]">1,12%</strong> (vs 1,09% Okt); 2.603 visits &amp; 420 klik bio</td>
+              </tr>
+              <tr class="hover:bg-[#1C211C]/75">
+                <td class="py-3.5 px-4 font-sans font-semibold text-[#F3EFE0]">TikTok <span class="text-[11px] font-normal text-[#A3AA9E] block">@vold.artisan</span></td>
+                <td class="py-3.5 px-3 font-sans text-[#A3AA9E]">Tayangan &amp; Pengikut</td>
+                <td class="py-3.5 px-3 text-right text-[#A3AA9E]">43.600 / 492</td>
+                <td class="py-3.5 px-3 text-right font-bold text-[#F3EFE0]">32.400 / 551</td>
+                <td class="py-3.5 px-4 font-sans text-xs text-[#A3AA9E]"><strong class="text-[#6E9B5B]">+59 pengikut baru (+12,0%)</strong>; ER naik ke <strong class="text-[#6E9B5B]">3,44%</strong> (902 Likes, 157 Shares)</td>
+              </tr>
+              <tr class="hover:bg-[#1C211C]/75">
+                <td class="py-3.5 px-4 font-sans font-semibold text-[#F3EFE0]">Threads <span class="text-[11px] font-normal text-[#A3AA9E] block">Komunitas Volks</span></td>
+                <td class="py-3.5 px-3 font-sans text-[#A3AA9E]">Tayangan &amp; Pengikut</td>
+                <td class="py-3.5 px-3 text-right text-[#A3AA9E]">9.263 / 436</td>
+                <td class="py-3.5 px-3 text-right font-bold text-[#F3EFE0]">5.771 / 454</td>
+                <td class="py-3.5 px-4 font-sans text-xs text-[#A3AA9E]"><strong class="text-[#6E9B5B]">+18 pengikut baru (+4,1%)</strong>; ER solid <strong class="text-[#6E9B5B]">1,72%</strong> (89 Likes, 10 Replies)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 02 — PERKEMBANGAN PERFORMA MINGGUAN (W1–W4) & GRAFIK TREN     -->
+    <!-- ===================================================================== -->
+    <section id="section-sec2" class="report-section space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#F3EFE0]/10 pb-3">
+        <div>
+          <span class="font-metric text-xs font-semibold uppercase tracking-widest text-[#D49A3A]">Bagian 02</span>
+          <h2 class="font-editorial text-xl sm:text-2xl font-semibold text-[#F3EFE0] mt-0.5">
+            Perkembangan Performa Mingguan (W1–W4) &amp; Grafik Tren Interaktif
+          </h2>
+        </div>
+        <span id="active-period-badge-2" class="font-metric text-xs text-[#6E9B5B] bg-[#161A16] px-3 py-1 rounded-lg border border-[#F3EFE0]/10">
+          Periode Aktif: Full Nov 2026 (1–30 Nov)
+        </span>
+      </div>
+
+      <!-- Interactive SVG Weekly Chart -->
       <div class="vold-surface rounded-2xl p-5 sm:p-6 space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#D49A3A]">Trajektori Mingguan (W1–W4 Nov 2026)</span>
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#3E5932]/40 text-[#F3EFE0] border border-[#6E9B5B]/40">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#D49A3A]">Trajektori Mingguan November 2026</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#3E5932]/40 text-[#F3EFE0] border border-[#6E9B5B]/45">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#D49A3A]"></span>
-                Aktivasi 16 Konten Baru Dimulai di W3–W4 (16–30 Nov)
+                Rilis 16 Konten Baru Aktif di W3 (7) &amp; W4 (9)
               </span>
             </div>
             <h3 class="font-editorial text-lg font-semibold text-[#F3EFE0] mt-1">
-              Perkembangan Reach Sosial &amp; Google Search Views per Minggu
+              Jangkauan Sosial Media &amp; Google Business Views per Minggu
             </h3>
           </div>
 
           <!-- Chart Legend -->
-          <div class="flex flex-wrap items-center gap-4 text-xs text-[#A8A69B]">
+          <div class="flex flex-wrap items-center gap-4 text-xs text-[#A3AA9E]">
             <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#6E9B5B]"></span>IG Reach</span>
             <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#D49A3A]"></span>TikTok Views</span>
             <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#F3EFE0]"></span>Threads Views</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#A8A69B] border border-[#F3EFE0]"></span>Google Search Views (x10 skala)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#161A16] border-2 border-[#D49A3A]"></span>GBP Search Views</span>
           </div>
         </div>
 
@@ -345,264 +422,170 @@
           <!-- Rendered by JS -->
         </div>
 
-        <div class="pt-3 border-t border-[#2A3229] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#A8A69B]">
-          <p>
-            <strong class="text-[#F3EFE0]">Catatan Tren:</strong> Pada W1–W2 jangkauan ditopang oleh efek <em>evergreen</em> 35 konten Oktober. Saat 16 konten baru mulai rilis di W3–W4, <strong class="text-[#6E9B5B]">Threads Views melonjak +198%</strong> (dari 881 di W2 menjadi 2.626 di W4) dan <strong class="text-[#D49A3A]">Google Search Views mencapai puncak bulanan (200 views)</strong> di W4.
-          </p>
+        <div class="pt-3 border-t border-[#F3EFE0]/10 text-xs text-[#A3AA9E] leading-relaxed">
+          <strong class="text-[#F3EFE0]">Insight Pola Mingguan:</strong> Pada Minggu 1–2, jangkauan ditopang oleh konten <em>evergreen</em> Oktober dengan rata-rata waktu tonton TikTok tertinggi pada W1 (10,1 detik). Saat 16 konten baru mulai tayang di Minggu 3–4, <strong class="text-[#6E9B5B]">Threads Views melonjak +188% di W3 (2.540 views, ER 2,52%)</strong>, sementara Minggu 4 mencatat puncak <strong class="text-[#D49A3A]">Google Search Views (200 views)</strong>, <strong class="text-[#F3EFE0]">kunjungan profil IG (873)</strong>, serta <strong class="text-[#F3EFE0]">klik bio tertinggi (145 klik)</strong>.
+        </div>
+      </div>
+
+      <!-- Weekly Detailed Breakdown Table (W1–W4) -->
+      <div class="vold-surface rounded-2xl overflow-hidden">
+        <div class="p-5 sm:p-6 border-b border-[#F3EFE0]/10">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6E9B5B]">Rincian Data Mingguan</span>
+          <h3 class="font-editorial text-lg font-semibold text-[#F3EFE0] mt-0.5">
+            Tabel Perkembangan Mingguan Lintas Kanal (Minggu 1 – Minggu 4 November 2026)
+          </h3>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[#1C211C] border-b border-[#F3EFE0]/10 text-[11px] font-semibold uppercase tracking-wider text-[#A3AA9E]">
+                <th class="py-3 px-4">Periode</th>
+                <th class="py-3 px-3 text-right">Konten Baru</th>
+                <th class="py-3 px-3 text-right">Instagram (Reach / Flw / ER)</th>
+                <th class="py-3 px-3 text-right">TikTok (Views / Flw / ER)</th>
+                <th class="py-3 px-3 text-right">Threads (Views / Flw / ER)</th>
+                <th class="py-3 px-4 text-right">Google Maps (Views / Aksi / Rating)</th>
+              </tr>
+            </thead>
+            <tbody id="weekly-table-body" class="divide-y divide-[#F3EFE0]/10 font-metric">
+              <!-- Rendered by JS so active week highlights automatically -->
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 02 — REALISASI PUBLIKASI KONTEN (52%) & PERFORMA SOSIAL MEDIA -->
+    <!-- SECTION 03 — REALISASI PUBLIKASI KONTEN (52%) & KONTEN TERBAIK        -->
     <!-- ===================================================================== -->
-    <section id="section-sec2" class="report-section space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#2A3229] pb-3">
+    <section id="section-sec3" class="report-section space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#F3EFE0]/10 pb-3">
         <div>
-          <span class="font-metric text-xs font-semibold uppercase tracking-widest text-[#D49A3A]">Bagian 02</span>
+          <span class="font-metric text-xs font-semibold uppercase tracking-widest text-[#D49A3A]">Bagian 03</span>
           <h2 class="font-editorial text-xl sm:text-2xl font-semibold text-[#F3EFE0] mt-0.5">
-            Realisasi Publikasi Konten (52%) &amp; Performa Sosial Media
+            Realisasi Publikasi Konten Baru (52%) &amp; Sorotan Konten Terbaik
           </h2>
         </div>
-        <span class="font-metric text-xs text-[#A8A69B]">
-          Periode Tayang Konten Baru: 16 – 29 November 2026
+        <span class="font-metric text-xs text-[#A3AA9E]">
+          Jadwal Tayang Konten Baru: 16 – 29 November 2026 (Laju 8 Konten/Pekan)
         </span>
       </div>
 
-      <!-- Dedicated Progress Card: Progres Publikasi Konten Baru 52% -->
+      <!-- Content Production Realization Card (52%) -->
       <div class="vold-surface rounded-2xl p-5 sm:p-6 space-y-5">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#2A3229] pb-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#F3EFE0]/10 pb-4">
           <div>
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6E9B5B]">Output Produksi &amp; Jadwal Tayang</span>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6E9B5B]">Realisasi Output Produksi</span>
             <h3 class="font-editorial text-xl font-semibold text-[#F3EFE0] mt-0.5">
               Progres Publikasi Konten Baru: 52% (16 dari 31 Konten)
             </h3>
           </div>
-          <div class="flex items-center gap-3 bg-[#1C211C] px-4 py-2.5 rounded-xl border border-[#2A3229] font-metric">
+          <div class="flex items-center gap-3 bg-[#1C211C] px-4 py-2.5 rounded-xl border border-[#F3EFE0]/10 font-metric">
             <div>
-              <span class="text-[10px] uppercase text-[#A8A69B] block">Laju Aktif W3–W4</span>
-              <span class="text-sm font-bold text-[#D49A3A]">8,0 Konten / Minggu</span>
+              <span class="text-[10px] uppercase text-[#A3AA9E] block">Laju Aktif W3–W4</span>
+              <span class="text-sm font-bold text-[#D49A3A]">8 Konten / Pekan</span>
             </div>
-            <div class="h-7 w-px bg-[#2A3229]"></div>
+            <div class="h-7 w-px bg-[#F3EFE0]/15"></div>
             <div>
-              <span class="text-[10px] uppercase text-[#A8A69B] block">Realisasi Total</span>
+              <span class="text-[10px] uppercase text-[#A3AA9E] block">Total Terbit</span>
               <span class="text-sm font-bold text-[#6E9B5B]">16 / 31 (52%)</span>
             </div>
           </div>
         </div>
 
-        <!-- 3 Platform Animated Progress Bars -->
+        <!-- 3 Platform Progress Bars -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <!-- Instagram -->
           <div class="vold-subsurface rounded-xl p-4 space-y-2.5">
             <div class="flex items-center justify-between">
-              <span class="font-semibold text-sm text-[#F3EFE0]">Instagram</span>
-              <span class="font-metric text-xs font-bold text-[#D49A3A]">7 / 17 konten (41%)</span>
+              <span class="font-semibold text-sm text-[#F3EFE0]">Instagram (@vold.artisan)</span>
+              <span class="font-metric text-xs font-bold text-[#D49A3A]">7 / 17 (41%)</span>
             </div>
-            <div class="w-full h-2.5 bg-[#0E100E] rounded-full overflow-hidden border border-[#2A3229]">
+            <div class="w-full h-2.5 bg-[#0E100E] rounded-full overflow-hidden border border-[#F3EFE0]/10">
               <div class="progress-fill h-full bg-[#D49A3A] rounded-full" style="width: 41.2%"></div>
             </div>
-            <p class="text-xs text-[#A8A69B]">
-              Format: <strong class="text-[#F3EFE0]">4 Reel, 2 Carousel, 1 Feed</strong> <span class="font-metric text-[11px] block mt-0.5 text-[#6E9B5B]">W3: 3 konten • W4: 4 konten</span>
+            <p class="text-xs text-[#A3AA9E]">
+              Format: <strong class="text-[#F3EFE0]">4 Reel, 2 Carousel, 1 Feed</strong>
+              <span class="font-metric text-[11px] block mt-0.5 text-[#6E9B5B]">Tayang W3: 3 konten • W4: 4 konten</span>
             </p>
           </div>
 
           <!-- TikTok -->
           <div class="vold-subsurface rounded-xl p-4 space-y-2.5">
             <div class="flex items-center justify-between">
-              <span class="font-semibold text-sm text-[#F3EFE0]">TikTok</span>
-              <span class="font-metric text-xs font-bold text-[#D49A3A]">4 / 8 konten (50%)</span>
+              <span class="font-semibold text-sm text-[#F3EFE0]">TikTok (@vold.artisan)</span>
+              <span class="font-metric text-xs font-bold text-[#6E9B5B]">4 / 8 (50%)</span>
             </div>
-            <div class="w-full h-2.5 bg-[#0E100E] rounded-full overflow-hidden border border-[#2A3229]">
+            <div class="w-full h-2.5 bg-[#0E100E] rounded-full overflow-hidden border border-[#F3EFE0]/10">
               <div class="progress-fill h-full bg-[#6E9B5B] rounded-full" style="width: 50%"></div>
             </div>
-            <p class="text-xs text-[#A8A69B]">
-              Format: <strong class="text-[#F3EFE0]">3 Video TikTok, 1 Carousel</strong> <span class="font-metric text-[11px] block mt-0.5 text-[#6E9B5B]">W3: 1 konten • W4: 3 konten</span>
+            <p class="text-xs text-[#A3AA9E]">
+              Format: <strong class="text-[#F3EFE0]">3 Video TikTok, 1 Carousel</strong>
+              <span class="font-metric text-[11px] block mt-0.5 text-[#6E9B5B]">Tayang W3: 1 konten • W4: 3 konten</span>
             </p>
           </div>
 
           <!-- Threads -->
           <div class="vold-subsurface rounded-xl p-4 space-y-2.5">
             <div class="flex items-center justify-between">
-              <span class="font-semibold text-sm text-[#F3EFE0]">Threads</span>
-              <span class="font-metric text-xs font-bold text-[#6E9B5B]">5 / 6 konten (83%)</span>
+              <span class="font-semibold text-sm text-[#F3EFE0]">Threads (Komunitas Volks)</span>
+              <span class="font-metric text-xs font-bold text-[#F3EFE0]">5 / 6 (83%)</span>
             </div>
-            <div class="w-full h-2.5 bg-[#0E100E] rounded-full overflow-hidden border border-[#2A3229]">
+            <div class="w-full h-2.5 bg-[#0E100E] rounded-full overflow-hidden border border-[#F3EFE0]/10">
               <div class="progress-fill h-full bg-[#F3EFE0] rounded-full" style="width: 83.3%"></div>
             </div>
-            <p class="text-xs text-[#A8A69B]">
-              Format: <strong class="text-[#F3EFE0]">4 Post Threads, 1 Carousel</strong> <span class="font-metric text-[11px] block mt-0.5 text-[#6E9B5B]">W3: 3 konten • W4: 2 konten</span>
+            <p class="text-xs text-[#A3AA9E]">
+              Format: <strong class="text-[#F3EFE0]">4 Post Threads, 1 Carousel</strong>
+              <span class="font-metric text-[11px] block mt-0.5 text-[#6E9B5B]">Tayang W3: 3 konten • W4: 2 konten</span>
             </p>
           </div>
         </div>
 
-        <!-- Context Callout -->
-        <div class="bg-[#1C211C] border-l-4 border-l-[#D49A3A] border border-[#2A3229] rounded-r-xl p-4 text-xs text-[#A8A69B] leading-relaxed">
-          <strong class="text-[#F3EFE0]">Konteks Realisasi 52%:</strong> Publikasi konten baru efektif dimulai pada paruh kedua November (<strong class="text-[#F3EFE0]">7 konten di Minggu 3</strong> dan <strong class="text-[#F3EFE0]">9 konten di Minggu 4</strong>) setelah proses <em>onboarding</em> awal dan penyelarasan arahan kreatif bersama tim Vold Artisan. Sementara itu, jangkauan bulan Oktober (Baseline) ditopang oleh 35 unggahan penuh sepanjang bulan; dengan laju 8 konten/minggu yang sudah terbentuk di akhir November, kapasitas penuh 31 konten siap dijalankan sejak Minggu 1 Desember.
+        <div class="bg-[#1C211C] border-l-4 border-l-[#D49A3A] border border-[#F3EFE0]/10 rounded-r-xl p-4 text-xs text-[#A3AA9E] leading-relaxed">
+          <strong class="text-[#F3EFE0]">Catatan Konteks &amp; Peluang Konten:</strong> Total jangkauan bulanan (<strong class="text-[#F3EFE0]">52.936 di Instagram</strong> dan <strong class="text-[#F3EFE0]">32.400 di TikTok</strong>) mencakup kontribusi konten <em>evergreen</em> Oktober yang tetap aktif di Minggu 1–2, sedangkan 16 konten baru mulai tayang pada 16–29 November setelah masa penyelarasan materi awal. Pada Desember, menghadirkan kembali seri edukasi ciri khas Vold (<em>&ldquo;Un-VOLD&rdquo;</em> tentang manfaat sourdough &amp; panduan penyajian ulang, yang pada Oktober mencetak 7.700–11.200 tayangan per video) akan menjadi pendorong utama jangkauan organik.
         </div>
       </div>
 
-      <!-- Channel Breakdown Comparison Table (Okt 2026 Baseline vs Nov 2026) -->
-      <div class="vold-surface rounded-2xl overflow-hidden">
-        <div class="p-5 sm:p-6 border-b border-[#2A3229]">
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-[#D49A3A]">Komparasi Lintas Platform</span>
-          <h3 class="font-editorial text-lg font-semibold text-[#F3EFE0] mt-0.5">
-            Perbandingan Performa Sosial Media (Oktober 2026 Baseline vs November 2026)
-          </h3>
-        </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs sm:text-[13px]">
-            <thead>
-              <tr class="bg-[#1C211C] border-b border-[#2A3229] text-[11px] font-semibold uppercase tracking-wider text-[#A8A69B]">
-                <th class="py-3.5 px-4">Platform &amp; Metrik</th>
-                <th class="py-3.5 px-3 text-right">Okt 2026 Baseline</th>
-                <th class="py-3.5 px-3 text-right">Nov 2026 Aktual</th>
-                <th class="py-3.5 px-3 text-right">Selisih</th>
-                <th class="py-3.5 px-3 text-right">% Perubahan</th>
-                <th class="py-3.5 px-4">Catatan Evaluasi</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-[#2A3229] font-metric">
-              <!-- INSTAGRAM -->
-              <tr class="bg-[#3E5932]/15">
-                <td colspan="6" class="py-2 px-4 font-sans text-xs font-bold uppercase tracking-wider text-[#6E9B5B]">
-                  Instagram (@vold.artisan)
-                </td>
-              </tr>
-              <tr class="hover:bg-[#1C211C]/70">
-                <td class="py-3 px-4 font-sans font-medium text-[#F3EFE0]">Followers Akhir Bulan</td>
-                <td class="py-3 px-3 text-right text-[#A8A69B]">6.810</td>
-                <td class="py-3 px-3 text-right font-semibold text-[#F3EFE0]">6.830</td>
-                <td class="py-3 px-3 text-right text-[#6E9B5B]">+20</td>
-                <td class="py-3 px-3 text-right text-[#6E9B5B]">+0,3%</td>
-                <td class="py-3 px-4 font-sans text-xs text-[#A8A69B]">Pertumbuhan tertinggi terjadi di Minggu 4 (+14 followers)</td>
-              </tr>
-              <tr class="hover:bg-[#1C211C]/70">
-                <td class="py-3 px-4 font-sans font-medium text-[#F3EFE0]">Total Reach</td>
-                <td class="py-3 px-3 text-right text-[#A8A69B]">69.449</td>
-                <td class="py-3 px-3 text-right font-semibold text-[#F3EFE0]">51.123</td>
-                <td class="py-3 px-3 text-right text-[#D49A3A]">-18.326</td>
-                <td class="py-3 px-3 text-right text-[#D49A3A]">-26,4%</td>
-                <td class="py-3 px-4 font-sans text-xs text-[#A8A69B]">Dipengaruhi jadwal rilis baru mulai W3 (7 vs 11 konten Okt)</td>
-              </tr>
-              <tr class="hover:bg-[#1C211C]/70">
-                <td class="py-3 px-4 font-sans font-medium text-[#F3EFE0]">Profile Visits &amp; Klik Link Bio</td>
-                <td class="py-3 px-3 text-right text-[#A8A69B]">3.000 / 447</td>
-                <td class="py-3 px-3 text-right font-semibold text-[#F3EFE0]">2.443 / 400</td>
-                <td class="py-3 px-3 text-right text-[#A8A69B]">-557 / -47</td>
-                <td class="py-3 px-3 text-right text-[#A8A69B]">-18,6% / -10,5%</td>
-                <td class="py-3 px-4 font-sans text-xs text-[#A8A69B]">Konversi klik bio tetap solid (puncak 125 klik di W4)</td>
-              </tr>
-              <tr class="hover:bg-[#1C211C]/70">
-                <td class="py-3 px-4 font-sans font-medium text-[#F3EFE0]">Engagement Rate (by Reach)</td>
-                <td class="py-3 px-3 text-right text-[#A8A69B]">1,1%</td>
-                <td class="py-3 px-3 text-right font-semibold text-[#6E9B5B]">1,1% (1,12%)</td>
-                <td class="py-3 px-3 text-right text-[#6E9B5B]">+0,03 pt</td>
-                <td class="py-3 px-3 text-right text-[#6E9B5B]">Stabil</td>
-                <td class="py-3 px-4 font-sans text-xs text-[#A8A69B]">424 Likes, 18 Comments, 96 Shares, 35 Saves</td>
-              </tr>
-
-              <!-- TIKTOK -->
-              <tr class="bg-[#3E5932]/15">
-                <td colspan="6" class="py-2 px-4 font-sans text-xs font-bold uppercase tracking-wider text-[#D49A3A]">
-                  TikTok (@vold.artisan)
-                </td>
-              </tr>
-              <tr class="hover:bg-[#1C211C]/70">
-                <td class="py-3 px-4 font-sans font-medium text-[#F3EFE0]">Followers Akhir Bulan</td>
-                <td class="py-3 px-3 text-right text-[#A8A69B]">492</td>
-                <td class="py-3 px-3 text-right font-semibold text-[#6E9B5B]">551</td>
-                <td class="py-3 px-3 text-right text-[#6E9B5B]">+59</td>
-                <td class="py-3 px-3 text-right font-bold text-[#6E9B5B]">+12,0%</td>
-                <td class="py-3 px-4 font-sans text-xs text-[#A8A69B]">Laju pertumbuhan persentase audiens tercepat lintas kanal</td>
-              </tr>
-              <tr class="hover:bg-[#1C211C]/70">
-                <td class="py-3 px-4 font-sans font-medium text-[#F3EFE0]">Video Views</td>
-                <td class="py-3 px-3 text-right text-[#A8A69B]">43.600</td>
-                <td class="py-3 px-3 text-right font-semibold text-[#F3EFE0]">30.300</td>
-                <td class="py-3 px-3 text-right text-[#D49A3A]">-13.300</td>
-                <td class="py-3 px-3 text-right text-[#D49A3A]">-30,5%</td>
-                <td class="py-3 px-4 font-sans text-xs text-[#A8A69B]">Avg Watch Time 6,0 dtk; peluang kuat lewat hook 3 dtk pertama</td>
-              </tr>
-              <tr class="hover:bg-[#1C211C]/70">
-                <td class="py-3 px-4 font-sans font-medium text-[#F3EFE0]">Engagement Rate (by Views)</td>
-                <td class="py-3 px-3 text-right text-[#A8A69B]">3,4%</td>
-                <td class="py-3 px-3 text-right font-semibold text-[#6E9B5B]">3,4% (3,43%)</td>
-                <td class="py-3 px-3 text-right text-[#6E9B5B]">+0,05 pt</td>
-                <td class="py-3 px-3 text-right text-[#6E9B5B]">Stabil Tinggi</td>
-                <td class="py-3 px-4 font-sans text-xs text-[#A8A69B]">833 Likes, 19 Comments, 152 Shares, 36 Saves (Puncak W3: 4,5%)</td>
-              </tr>
-
-              <!-- THREADS -->
-              <tr class="bg-[#3E5932]/15">
-                <td colspan="6" class="py-2 px-4 font-sans text-xs font-bold uppercase tracking-wider text-[#F3EFE0]">
-                  Threads (@vold.artisan • Komunitas Volks)
-                </td>
-              </tr>
-              <tr class="hover:bg-[#1C211C]/70">
-                <td class="py-3 px-4 font-sans font-medium text-[#F3EFE0]">Followers Akhir Bulan</td>
-                <td class="py-3 px-3 text-right text-[#A8A69B]">436</td>
-                <td class="py-3 px-3 text-right font-semibold text-[#6E9B5B]">450</td>
-                <td class="py-3 px-3 text-right text-[#6E9B5B]">+14</td>
-                <td class="py-3 px-3 text-right text-[#6E9B5B]">+3,2%</td>
-                <td class="py-3 px-4 font-sans text-xs text-[#A8A69B]">Komunitas aktif berinteraksi seputar rekomendasi menu harian</td>
-              </tr>
-              <tr class="hover:bg-[#1C211C]/70">
-                <td class="py-3 px-4 font-sans font-medium text-[#F3EFE0]">Views &amp; Replies</td>
-                <td class="py-3 px-3 text-right text-[#A8A69B]">9.263 / 11</td>
-                <td class="py-3 px-3 text-right font-semibold text-[#F3EFE0]">7.396 / 16</td>
-                <td class="py-3 px-3 text-right text-[#6E9B5B]">-1.867 / +5</td>
-                <td class="py-3 px-3 text-right text-[#6E9B5B]">+45,5% Replies</td>
-                <td class="py-3 px-4 font-sans text-xs text-[#A8A69B]">ER bulanan 1,6% (100 Likes, 16 Replies; puncak W3: 2,5%)</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Content Pillar Performance & Top 3 Content Highlights -->
+      <!-- Content Pillars & Top 3 Content Highlights -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Content Pillar Cards (5 Cols) -->
+        <!-- Content Pillars (5 Cols) -->
         <div class="lg:col-span-5 vold-surface rounded-2xl p-5 sm:p-6 space-y-4">
           <div>
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6E9B5B]">Analisis Pilar Konten</span>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6E9B5B]">Evaluasi Pilar Editorial</span>
             <h3 class="font-editorial text-lg font-semibold text-[#F3EFE0] mt-0.5">
-              Performa berdasarkan Pilar Editorial
+              Performa berdasarkan Pilar Konten
             </h3>
           </div>
 
           <div class="space-y-3">
-            <!-- Pillar 1: Behind the Scene -->
             <div class="vold-subsurface rounded-xl p-4 border-l-4 border-l-[#6E9B5B]">
               <div class="flex items-center justify-between">
-                <span class="font-semibold text-sm text-[#F3EFE0]">Behind the Scene</span>
+                <span class="font-semibold text-sm text-[#F3EFE0]">Pilar Behind the Scene</span>
                 <span class="font-metric text-xs font-bold px-2.5 py-0.5 rounded bg-[#3E5932]/50 text-[#F3EFE0]">Avg ER 5,2% • Tertinggi</span>
               </div>
-              <p class="text-xs text-[#A8A69B] mt-1.5 leading-relaxed">
-                <strong class="text-[#F3EFE0]">3 konten</strong> • Proses pembuatan roti &amp; dapur sourdough terbukti paling memicu kedekatan emosional dan interaksi audiens.
+              <p class="text-xs text-[#A3AA9E] mt-1.5 leading-relaxed">
+                <strong class="text-[#F3EFE0]">3 konten</strong> • Total 1.166 reach/views. Proses dapur sourdough autentik paling efektif membangun kedekatan emosional dan rasio interaksi.
               </p>
             </div>
 
-            <!-- Pillar 2: Lainnya / Polling & Edukasi Ringan -->
             <div class="vold-subsurface rounded-xl p-4 border-l-4 border-l-[#D49A3A]">
               <div class="flex items-center justify-between">
-                <span class="font-semibold text-sm text-[#F3EFE0]">Lainnya / Polling &amp; Edukasi Ringan</span>
+                <span class="font-semibold text-sm text-[#F3EFE0]">Pilar Lainnya (Interaktif &amp; Ambience)</span>
                 <span class="font-metric text-xs font-bold px-2.5 py-0.5 rounded bg-[#D49A3A]/20 text-[#D49A3A]">Avg ER 3,5%</span>
               </div>
-              <p class="text-xs text-[#A8A69B] mt-1.5 leading-relaxed">
-                <strong class="text-[#F3EFE0]">3 konten</strong> • Mencakup polling menu favorit dan <em>ambience brunch</em> (mencetak jangkauan tertinggi 3.382 di Instagram).
+              <p class="text-xs text-[#A3AA9E] mt-1.5 leading-relaxed">
+                <strong class="text-[#F3EFE0]">3 konten</strong> • Total 3.823 reach/views. Mencakup polling menu favorit dan suasana brunch yang memicu diskusi komunitas.
               </p>
             </div>
 
-            <!-- Pillar 3: Produk -->
-            <div class="vold-subsurface rounded-xl p-4 border-l-4 border-l-[#A8A69B]">
+            <div class="vold-subsurface rounded-xl p-4 border-l-4 border-l-[#F3EFE0]/60">
               <div class="flex items-center justify-between">
-                <span class="font-semibold text-sm text-[#F3EFE0]">Produk (Menu Showcase)</span>
-                <span class="font-metric text-xs font-bold px-2.5 py-0.5 rounded bg-[#0E100E] text-[#F3EFE0] border border-[#2A3229]">Avg ER 3,3%</span>
+                <span class="font-semibold text-sm text-[#F3EFE0]">Pilar Produk</span>
+                <span class="font-metric text-xs font-bold px-2.5 py-0.5 rounded bg-[#0E100E] text-[#F3EFE0] border border-[#F3EFE0]/15">Avg ER 3,3%</span>
               </div>
-              <p class="text-xs text-[#A8A69B] mt-1.5 leading-relaxed">
-                <strong class="text-[#F3EFE0]">10 konten</strong> • Pilar utama pengenalan varian pastry &amp; sourdough; kuat saat menampilkan potongan tekstur (<em>crumb &amp; filling</em>).
+              <p class="text-xs text-[#A3AA9E] mt-1.5 leading-relaxed">
+                <strong class="text-[#F3EFE0]">10 konten</strong> • Total 7.563 reach/views. Pilar utama etalase varian menu sourdough &amp; pastry dengan performa kuat pada format potongan tekstur.
               </p>
             </div>
           </div>
@@ -611,214 +594,67 @@
         <!-- Top 3 Content Highlights (7 Cols) -->
         <div class="lg:col-span-7 vold-surface rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
           <div>
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#D49A3A]">Konten Unggulan Bulan Ini</span>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#D49A3A]">Konten Terbaik Bulan Ini</span>
             <h3 class="font-editorial text-lg font-semibold text-[#F3EFE0] mt-0.5">
               Top 3 Konten dengan Engagement Rate Tertinggi (November 2026)
             </h3>
           </div>
 
           <div class="space-y-3">
-            <!-- Top #1 -->
+            <!-- Top 1 -->
             <div class="vold-subsurface rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="space-y-1">
                 <div class="flex items-center gap-2">
-                  <span class="font-metric text-xs font-bold px-2 py-0.5 rounded bg-[#D49A3A] text-[#0E100E]">#1</span>
-                  <span class="text-xs font-semibold text-[#6E9B5B]">Threads • Behind the Scene</span>
+                  <span class="font-metric text-xs font-bold px-2 py-0.5 rounded bg-[#D49A3A] text-[#0E100E]">TOP #1</span>
+                  <span class="text-xs font-semibold text-[#6E9B5B]">Threads Post • Behind the Scene</span>
                 </div>
                 <h4 class="font-semibold text-sm text-[#F3EFE0]">&ldquo;Behind The Scene Pembuatan Produk&rdquo;</h4>
-                <p class="text-xs text-[#A8A69B]">
-                  Visual proses dapur autentik menarik perhatian inti komunitas Volks sehingga menghasilkan rasio interaksi tertinggi.
+                <p class="text-xs text-[#A3AA9E]">
+                  Dokumentasi autentik proses dapur artisanal meraih rasio interaksi tertinggi di komunitas Volks.
                 </p>
               </div>
-              <div class="sm:text-right shrink-0 bg-[#0E100E] px-3.5 py-2 rounded-xl border border-[#2A3229] font-metric">
+              <div class="sm:text-right shrink-0 bg-[#0E100E] px-3.5 py-2 rounded-xl border border-[#F3EFE0]/10 font-metric">
                 <span class="text-base font-bold text-[#6E9B5B] block">ER 9,7%</span>
-                <span class="text-[11px] text-[#A8A69B]">31 Views • 3 Likes</span>
+                <span class="text-[11px] text-[#A3AA9E]">Threads Post</span>
               </div>
             </div>
 
-            <!-- Top #2 -->
+            <!-- Top 2 -->
             <div class="vold-subsurface rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="space-y-1">
                 <div class="flex items-center gap-2">
-                  <span class="font-metric text-xs font-bold px-2 py-0.5 rounded bg-[#3E5932] text-[#F3EFE0]">#2</span>
-                  <span class="text-xs font-semibold text-[#D49A3A]">TikTok • Produk</span>
+                  <span class="font-metric text-xs font-bold px-2 py-0.5 rounded bg-[#3E5932] text-[#F3EFE0]">TOP #2</span>
+                  <span class="text-xs font-semibold text-[#D49A3A]">TikTok Video • Produk</span>
                 </div>
-                <h4 class="font-semibold text-sm text-[#F3EFE0]">&ldquo;What's inside Pink Apple Fresh&rdquo;</h4>
-                <p class="text-xs text-[#A8A69B]">
-                  Format <em>reveal</em> isian pastry memicu rasa penasaran penonton dan menghasilkan interaksi tinggi di TikTok.
+                <h4 class="font-semibold text-sm text-[#F3EFE0]">&ldquo;Whats inside Pink Apple Fresh&rdquo;</h4>
+                <p class="text-xs text-[#A3AA9E]">
+                  Konsep <em>reveal</em> isian pastry segar memancing rasa penasaran penonton dan interaksi aktif di TikTok.
                 </p>
               </div>
-              <div class="sm:text-right shrink-0 bg-[#0E100E] px-3.5 py-2 rounded-xl border border-[#2A3229] font-metric">
+              <div class="sm:text-right shrink-0 bg-[#0E100E] px-3.5 py-2 rounded-xl border border-[#F3EFE0]/10 font-metric">
                 <span class="text-base font-bold text-[#D49A3A] block">ER 6,6%</span>
-                <span class="text-[11px] text-[#A8A69B]">227 Views • 15 Interaksi</span>
+                <span class="text-[11px] text-[#A3AA9E]">227 Views</span>
               </div>
             </div>
 
-            <!-- Top #3 -->
+            <!-- Top 3 -->
             <div class="vold-subsurface rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="space-y-1">
                 <div class="flex items-center gap-2">
-                  <span class="font-metric text-xs font-bold px-2 py-0.5 rounded bg-[#3E5932] text-[#F3EFE0]">#3</span>
-                  <span class="text-xs font-semibold text-[#6E9B5B]">Threads • Lainnya (Interaktif)</span>
+                  <span class="font-metric text-xs font-bold px-2 py-0.5 rounded bg-[#3E5932] text-[#F3EFE0]">TOP #3</span>
+                  <span class="text-xs font-semibold text-[#6E9B5B]">Threads Post • Lainnya (Interaktif)</span>
                 </div>
                 <h4 class="font-semibold text-sm text-[#F3EFE0]">&ldquo;Polling most favorite menu&rdquo;</h4>
-                <p class="text-xs text-[#A8A69B]">
-                  Format pertanyaan ringan memancing 10 balasan aktif pelanggan dalam satu utas diskusi.
+                <p class="text-xs text-[#A3AA9E]">
+                  Format diskusi ringan mendorong 10 balasan langsung pelanggan seputar menu favorit mereka di Vold.
                 </p>
               </div>
-              <div class="sm:text-right shrink-0 bg-[#0E100E] px-3.5 py-2 rounded-xl border border-[#2A3229] font-metric">
+              <div class="sm:text-right shrink-0 bg-[#0E100E] px-3.5 py-2 rounded-xl border border-[#F3EFE0]/10 font-metric">
                 <span class="text-base font-bold text-[#6E9B5B] block">ER 5,7%</span>
-                <span class="text-[11px] text-[#A8A69B]">261 Views • 10 Replies</span>
+                <span class="text-[11px] text-[#A3AA9E]">261 Views</span>
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- SECTION 03 — LOCAL SEO & REPUTASI GOOGLE BUSINESS PROFILE             -->
-    <!-- ===================================================================== -->
-    <section id="section-sec3" class="report-section space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#2A3229] pb-3">
-        <div>
-          <span class="font-metric text-xs font-semibold uppercase tracking-widest text-[#D49A3A]">Bagian 03</span>
-          <h2 class="font-editorial text-xl sm:text-2xl font-semibold text-[#F3EFE0] mt-0.5">
-            Local SEO &amp; Reputasi Google Business Profile
-          </h2>
-        </div>
-        <span class="font-metric text-xs text-[#6E9B5B]">
-          Outlet: Ruko FC Purimas 2, Batam Kota
-        </span>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Conversion Funnel Visualization (7 Cols) -->
-        <div class="lg:col-span-7 vold-surface rounded-2xl p-5 sm:p-6 space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6E9B5B]">Konversi Pencarian Lokal</span>
-              <h3 class="font-editorial text-lg font-semibold text-[#F3EFE0] mt-0.5">
-                Funnel Visibilitas ke Tindakan Nyata Pelanggan (November 2026)
-              </h3>
-            </div>
-            <span class="font-metric text-xs font-bold px-3 py-1 rounded-lg bg-[#3E5932]/45 text-[#F3EFE0] border border-[#6E9B5B]/40">
-              Action Rate: 57,7% (+4,3 poin)
-            </span>
-          </div>
-
-          <!-- Funnel Step 1 -->
-          <div class="space-y-3">
-            <div class="vold-subsurface rounded-xl p-4">
-              <div class="flex justify-between items-center mb-2">
-                <span class="text-xs font-semibold text-[#F3EFE0]">1. Total Views Profil Google (Search &amp; Maps)</span>
-                <span class="font-metric text-sm font-bold text-[#D49A3A]">665 Views <span class="text-xs font-normal text-[#A8A69B]">(Okt: 944)</span></span>
-              </div>
-              <div class="w-full h-3 bg-[#0E100E] rounded-full overflow-hidden border border-[#2A3229]">
-                <div class="h-full bg-[#D49A3A] rounded-full" style="width: 100%"></div>
-              </div>
-            </div>
-
-            <!-- Funnel Arrow / Connector -->
-            <div class="flex items-center justify-center gap-2 text-xs text-[#6E9B5B] font-metric">
-              <span>▼</span>
-              <span>57,7% pencari langsung mengambil tindakan nyata (naik dari 53,4% pada Oktober)</span>
-              <span>▼</span>
-            </div>
-
-            <!-- Funnel Step 2 -->
-            <div class="vold-subsurface rounded-xl p-4 border-[#6E9B5B]/45">
-              <div class="flex justify-between items-center mb-2">
-                <span class="text-xs font-semibold text-[#F3EFE0]">2. Total Aksi Konsumen</span>
-                <span class="font-metric text-sm font-bold text-[#6E9B5B]">384 Total Aksi <span class="text-xs font-normal text-[#A8A69B]">(Okt: 504)</span></span>
-              </div>
-              <div class="w-full h-3 bg-[#0E100E] rounded-full overflow-hidden border border-[#2A3229]">
-                <div class="h-full bg-[#6E9B5B] rounded-full" style="width: 57.7%"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Action Breakdown 3 Cards -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-            <div class="vold-subsurface rounded-xl p-3.5 border-t-2 border-t-[#6E9B5B]">
-              <span class="text-[11px] text-[#A8A69B] block">Klik Rute Navigasi</span>
-              <span class="font-metric text-xl font-bold text-[#F3EFE0] mt-1 block">361</span>
-              <span class="font-metric text-[11px] text-[#6E9B5B]">94,0% dari total aksi</span>
-            </div>
-            <div class="vold-subsurface rounded-xl p-3.5 border-t-2 border-t-[#D49A3A]">
-              <span class="text-[11px] text-[#A8A69B] block">Chat Clicks</span>
-              <span class="font-metric text-xl font-bold text-[#F3EFE0] mt-1 block">15</span>
-              <span class="font-metric text-[11px] text-[#D49A3A]">3,9% dari total aksi</span>
-            </div>
-            <div class="vold-subsurface rounded-xl p-3.5 border-t-2 border-t-[#F3EFE0]/50">
-              <span class="text-[11px] text-[#A8A69B] block">Panggilan Telepon</span>
-              <span class="font-metric text-xl font-bold text-[#F3EFE0] mt-1 block">8</span>
-              <span class="font-metric text-[11px] text-[#A8A69B]">2,1% dari total aksi</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Review & Rating Growth Tracker (5 Cols) -->
-        <div class="lg:col-span-5 vold-surface rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
-          <div>
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#D49A3A]">Kepercayaan Pelanggan</span>
-            <h3 class="font-editorial text-lg font-semibold text-[#F3EFE0] mt-0.5">
-              Review &amp; Rating Growth Tracker
-            </h3>
-          </div>
-
-          <!-- Okt vs Nov Rating Hero Box -->
-          <div class="grid grid-cols-2 gap-3 font-metric">
-            <div class="vold-subsurface rounded-xl p-4">
-              <span class="text-[10px] uppercase text-[#A8A69B] block">Oktober 2026</span>
-              <span class="text-2xl font-bold text-[#A8A69B] mt-1 block">4,7 ★</span>
-              <span class="text-xs text-[#A8A69B] mt-1 block">157 Total Ulasan</span>
-            </div>
-            <div class="bg-[#3E5932]/30 border border-[#6E9B5B]/50 rounded-xl p-4">
-              <span class="text-[10px] uppercase text-[#6E9B5B] font-semibold block">November 2026</span>
-              <span class="text-2xl font-bold text-[#F3EFE0] mt-1 block">4,9 ★</span>
-              <span class="text-xs text-[#6E9B5B] font-semibold mt-1 block">426 Ulasan (+269)</span>
-            </div>
-          </div>
-
-          <!-- Weekly Review Velocity Bars -->
-          <div class="space-y-2.5 pt-1">
-            <span class="text-xs font-semibold text-[#F3EFE0] block">Distribusi Tambahan +269 Ulasan Baru per Minggu:</span>
-            <div class="space-y-2 text-xs font-metric">
-              <div class="flex items-center gap-3">
-                <span class="w-16 text-[#A8A69B]">Minggu 1</span>
-                <div class="flex-1 h-2.5 bg-[#0E100E] rounded-full overflow-hidden border border-[#2A3229]">
-                  <div class="h-full bg-[#6E9B5B] rounded-full" style="width: 100%"></div>
-                </div>
-                <span class="w-24 text-right text-[#6E9B5B] font-semibold">+116 (273)</span>
-              </div>
-              <div class="flex items-center gap-3">
-                <span class="w-16 text-[#A8A69B]">Minggu 2</span>
-                <div class="flex-1 h-2.5 bg-[#0E100E] rounded-full overflow-hidden border border-[#2A3229]">
-                  <div class="h-full bg-[#A8A69B] rounded-full" style="width: 18.1%"></div>
-                </div>
-                <span class="w-24 text-right text-[#F3EFE0]">+21 (294)</span>
-              </div>
-              <div class="flex items-center gap-3">
-                <span class="w-16 text-[#A8A69B]">Minggu 3</span>
-                <div class="flex-1 h-2.5 bg-[#0E100E] rounded-full overflow-hidden border border-[#2A3229]">
-                  <div class="h-full bg-[#D49A3A] rounded-full" style="width: 75.8%"></div>
-                </div>
-                <span class="w-24 text-right text-[#D49A3A] font-semibold">+88 (382)</span>
-              </div>
-              <div class="flex items-center gap-3">
-                <span class="w-16 text-[#A8A69B]">Minggu 4</span>
-                <div class="flex-1 h-2.5 bg-[#0E100E] rounded-full overflow-hidden border border-[#2A3229]">
-                  <div class="h-full bg-[#6E9B5B] rounded-full" style="width: 37.9%"></div>
-                </div>
-                <span class="w-24 text-right text-[#F3EFE0]">+44 (426)</span>
-              </div>
-            </div>
-          </div>
-
-          <p class="text-xs text-[#A8A69B] pt-2 border-t border-[#2A3229] leading-relaxed">
-            Lonjakan tajam di <strong class="text-[#F3EFE0]">Minggu 1 (+116 ulasan)</strong> dan <strong class="text-[#F3EFE0]">Minggu 3 (+88 ulasan)</strong> mendorong skor rata-rata naik ke <strong class="text-[#6E9B5B]">4,9 ★</strong>, memperkuat sinyal kepercayaan lokal bagi calon pengunjung baru di Batam Kota.
-          </p>
         </div>
       </div>
     </section>
@@ -827,7 +663,7 @@
     <!-- SECTION 04 — FOKUS & RENCANA KERJA DESEMBER 2026                      -->
     <!-- ===================================================================== -->
     <section id="section-sec4" class="report-section space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#2A3229] pb-3">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#F3EFE0]/10 pb-3">
         <div>
           <span class="font-metric text-xs font-semibold uppercase tracking-widest text-[#D49A3A]">Bagian 04</span>
           <h2 class="font-editorial text-xl sm:text-2xl font-semibold text-[#F3EFE0] mt-0.5">
@@ -835,64 +671,64 @@
           </h2>
         </div>
         <span class="font-metric text-xs text-[#D49A3A]">
-          Target Kapasitas Penuh: 31 Konten • Momentum Libur Akhir Tahun
+          4 Prioritas Utama • Momentum Libur Akhir Tahun, Natal &amp; Tahun Baru
         </span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <!-- Action Card 1 -->
-        <div class="vold-surface rounded-2xl p-5 sm:p-6 space-y-3 border-l-4 border-l-[#6E9B5B]">
-          <div class="flex items-center justify-between">
-            <span class="font-metric text-xs font-bold px-2.5 py-0.5 rounded bg-[#3E5932]/45 text-[#F3EFE0]">Langkah 01 • Konsistensi Editorial</span>
-            <span class="font-metric text-xs text-[#6E9B5B]">31 Konten Penuh</span>
-          </div>
-          <h3 class="font-editorial text-lg font-semibold text-[#F3EFE0]">
-            Akselerasi Ritme Produksi 100% (31 Konten Penuh Sejak Minggu 1)
-          </h3>
-          <p class="text-xs sm:text-[13px] text-[#A8A69B] leading-relaxed">
-            Menjaga konsistensi jadwal sejak awal bulan (<strong class="text-[#F3EFE0]">17 Instagram, 8 TikTok, 6 Threads</strong>) tanpa jeda mingguan, dengan porsi lebih besar pada format <strong class="text-[#6E9B5B]">Behind the Scene</strong> dapur sourdough (terbukti mencetak ER tertinggi 5,2%) serta <strong class="text-[#F3EFE0]">storytelling produk</strong>.
-          </p>
-        </div>
-
-        <!-- Action Card 2 -->
+        <!-- Priority 1 -->
         <div class="vold-surface rounded-2xl p-5 sm:p-6 space-y-3 border-l-4 border-l-[#D49A3A]">
-          <div class="flex items-center justify-between">
-            <span class="font-metric text-xs font-bold px-2.5 py-0.5 rounded bg-[#D49A3A]/20 text-[#D49A3A]">Langkah 02 • Retensi &amp; Foot Traffic</span>
-            <span class="font-metric text-xs text-[#D49A3A]">Watch Time &amp; Maps</span>
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-metric text-xs font-bold px-2.5 py-0.5 rounded bg-[#D49A3A]/20 text-[#D49A3A]">Prioritas 01 • Kampanye Musiman</span>
+            <span class="font-metric text-xs text-[#D49A3A]">Natal &amp; Tahun Baru</span>
           </div>
           <h3 class="font-editorial text-lg font-semibold text-[#F3EFE0]">
-            Konversi Views TikTok &amp; IG ke Kunjungan Outlet
+            1. Kampanye Hampers &amp; Promo Spesial Akhir Tahun (Natal &amp; Tahun Baru)
           </h3>
-          <p class="text-xs sm:text-[13px] text-[#A8A69B] leading-relaxed">
-            Mengoptimalkan <strong class="text-[#F3EFE0]">hook 3 detik pertama</strong> pada video pendek (meningkatkan rata-rata <em>watch time</em> dari 6,0 detik melalui visual <em>crumb &amp; crust</em>) serta menyematkan CTA arah lokasi (<strong class="text-[#D49A3A]">&ldquo;Map To Vold&rdquo;</strong> &amp; Linktree GoFood/WhatsApp/Maps) menjelang libur akhir tahun.
+          <p class="text-xs sm:text-[13px] text-[#A3AA9E] leading-relaxed">
+            Meluncurkan katalog <strong class="text-[#F3EFE0]">Seasonal Hampers</strong> dan paket spesial Natal &amp; Tahun Baru sejak awal Desember, didukung informasi jadwal roti hangat (<strong class="text-[#D49A3A]">Fresh Bake Alert</strong>) di Instagram Story serta optimasi tautan bio untuk mendorong pemesanan langsung melalui <strong class="text-[#F3EFE0]">WhatsApp dan GoFood</strong>.
           </p>
         </div>
 
-        <!-- Action Card 3 -->
+        <!-- Priority 2 -->
         <div class="vold-surface rounded-2xl p-5 sm:p-6 space-y-3 border-l-4 border-l-[#6E9B5B]">
-          <div class="flex items-center justify-between">
-            <span class="font-metric text-xs font-bold px-2.5 py-0.5 rounded bg-[#3E5932]/45 text-[#F3EFE0]">Langkah 03 • Reputasi Lokal</span>
-            <span class="font-metric text-xs text-[#6E9B5B]">Jaga Rating 4,9 ★</span>
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-metric text-xs font-bold px-2.5 py-0.5 rounded bg-[#3E5932]/45 text-[#F3EFE0]">Prioritas 02 • Edukasi Brand</span>
+            <span class="font-metric text-xs text-[#6E9B5B]">1 Episode / Minggu</span>
           </div>
           <h3 class="font-editorial text-lg font-semibold text-[#F3EFE0]">
-            Optimalisasi Interaksi Lokal &amp; Reply Rate Google Maps
+            2. Menghadirkan Kembali Seri Edukasi &ldquo;Un-VOLD&rdquo; (1 Episode Setiap Minggu)
           </h3>
-          <p class="text-xs sm:text-[13px] text-[#A8A69B] leading-relaxed">
-            Mempertahankan <strong class="text-[#F3EFE0]">rating 4,9 ★</strong> dengan rutinitas balasan ulasan pelanggan secara personal (meningkatkan <em>Reply Rate</em>) serta pembaruan foto menu musiman Natal &amp; Tahun Baru di <strong class="text-[#6E9B5B]">Google Business Profile</strong> untuk menjaga <em>Action Rate</em> di atas 55%.
+          <p class="text-xs sm:text-[13px] text-[#A3AA9E] leading-relaxed">
+            Menyajikan konten singkat mengenai keunggulan fermentasi alami <strong class="text-[#F3EFE0]">wild yeast</strong> dan panduan penyajian ulang sourdough di rumah untuk kembali memperluas jangkauan audiens baru di <strong class="text-[#6E9B5B]">Instagram dan TikTok</strong>.
           </p>
         </div>
 
-        <!-- Action Card 4 -->
-        <div class="vold-surface rounded-2xl p-5 sm:p-6 space-y-3 border-l-4 border-l-[#F3EFE0]/70">
-          <div class="flex items-center justify-between">
-            <span class="font-metric text-xs font-bold px-2.5 py-0.5 rounded bg-[#1C211C] text-[#F3EFE0] border border-[#2A3229]">Langkah 04 • Sinergi Operasional</span>
-            <span class="font-metric text-xs text-[#F3EFE0]">The Process &amp; Un-VOLD</span>
+        <!-- Priority 3 -->
+        <div class="vold-surface rounded-2xl p-5 sm:p-6 space-y-3 border-l-4 border-l-[#6E9B5B]">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-metric text-xs font-bold px-2.5 py-0.5 rounded bg-[#3E5932]/45 text-[#F3EFE0]">Prioritas 03 • Konsistensi Produksi</span>
+            <span class="font-metric text-xs text-[#6E9B5B]">4–5 Konten / Pekan</span>
           </div>
           <h3 class="font-editorial text-lg font-semibold text-[#F3EFE0]">
-            Kebutuhan Materi &amp; Sinergi Tim Vold
+            3. Jadwal Publikasi Merata Sejak Minggu Pertama
           </h3>
-          <p class="text-xs sm:text-[13px] text-[#A8A69B] leading-relaxed">
-            Penyediaan jadwal ketersediaan <em>batch</em> sourdough harian, info paket hampers/menu spesial Desember, serta akses dokumentasi dapur mingguan untuk menghidupkan kembali seri edukasi &amp; proses khas <strong class="text-[#F3EFE0]">&ldquo;The Process&rdquo;</strong> dan <strong class="text-[#D49A3A]">&ldquo;Un-VOLD&rdquo;</strong>.
+          <p class="text-xs sm:text-[13px] text-[#A3AA9E] leading-relaxed">
+            Menjaga ritme unggahan <strong class="text-[#F3EFE0]">4–5 konten setiap pekan</strong> sejak awal Desember dengan pembuka visual yang kuat pada <strong class="text-[#D49A3A]">3 detik pertama</strong> (suara kerenyahan roti dan cerita menu) agar durasi tonton dan jangkauan organik kembali meningkat.
+          </p>
+        </div>
+
+        <!-- Priority 4 -->
+        <div class="vold-surface rounded-2xl p-5 sm:p-6 space-y-3 border-l-4 border-l-[#F3EFE0]/70">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-metric text-xs font-bold px-2.5 py-0.5 rounded bg-[#1C211C] text-[#F3EFE0] border border-[#F3EFE0]/15">Prioritas 04 • Akuisisi Wisatawan</span>
+            <span class="font-metric text-xs text-[#6E9B5B]">Tripadvisor &amp; Maps</span>
+          </div>
+          <h3 class="font-editorial text-lg font-semibold text-[#F3EFE0]">
+            4. Optimasi Listing Tripadvisor &amp; Respons Ulasan Google Maps
+          </h3>
+          <p class="text-xs sm:text-[13px] text-[#A3AA9E] leading-relaxed">
+            Melengkapi aset visual, jam operasional, dan katalog menu pada profil <strong class="text-[#F3EFE0]">Tripadvisor yang telah terverifikasi (claimed)</strong> guna menarik wisatawan akhir tahun, sembari mempertahankan respons cepat pada seluruh ulasan pelanggan di <strong class="text-[#6E9B5B]">Google Maps</strong>.
           </p>
         </div>
       </div>
@@ -903,13 +739,13 @@
   <!-- ======================================================================= -->
   <!-- BRAND FOOTER                                                            -->
   <!-- ======================================================================= -->
-  <footer class="bg-[#0E100E] border-t border-[#2A3229] mt-10 py-5">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#A8A69B]">
+  <footer class="bg-[#0E100E] border-t border-[#F3EFE0]/10 mt-10 py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#A3AA9E]">
       <p>
-        <strong class="text-[#F3EFE0]">Vold Artisan</strong> • Batam's #1 Quality Sourdough • Ruko FC Purimas 2, Batam Kota
+        <strong class="text-[#F3EFE0]">Vold Artisan</strong> • Ruko FC Purimas 2, Belian, Batam Kota, Batam
       </p>
       <p class="font-metric text-[11px]">
-        Prepared by <span class="text-[#6E9B5B] font-semibold">Pertiwi Digital Studio</span> • Periode Laporan: 1 – 30 November 2026
+        Disusun oleh <span class="text-[#6E9B5B] font-semibold">Pertiwi Digital Studio</span> • Berdasarkan Data Terverifikasi 1 – 30 November 2026
       </p>
     </div>
   </footer>
@@ -917,352 +753,458 @@
   <script>
     /**
      * =========================================================================
-     * VERIFIED VOLD ARTISAN DATASET — OCT 2026 BASELINE VS NOV 2026 (W1–W4)
+     * STRUCTURED REPORT DATA — VOLD ARTISAN (NOVEMBER 2026 VS OKTOBER BASELINE)
+     * Mudah diperbarui untuk bulan berikutnya cukup dengan mengubah nilai objek ini.
      * =========================================================================
      */
-    const DATA_BY_PERIOD = {
-      FULL: {
-        label: 'Full Nov 2026 (1–30 Nov)',
-        rating: '4,9 ★',
-        reviewsTotal: '426 Ulasan',
-        reviewsDelta: '+269 ulasan baru vs Okt 157 (+171,3%)',
-        reviewsBarPct: 100,
-        igFollowers: '6.830',
-        igGrowth: '+20 (+0,3%)',
-        igReach: '51.123',
-        igEr: '1,1%',
-        igSub: '2.443 Profile Visits • 400 Klik Bio',
-        igBarPct: 74,
-        ttFollowers: '551',
-        ttGrowth: '+59 (+12,0%)',
-        ttViews: '30.300',
-        ttEr: '3,4%',
-        ttSub: '833 Likes • 152 Shares • Watch 6,0 dtk',
-        ttBarPct: 86,
-        thFollowers: '450',
-        thGrowth: '+14 (+3,2%)',
-        thViews: '7.396',
-        thEr: '1,6%',
-        thSub: '16 Replies (+45,5% vs Okt) • 100 Likes',
-        thBarPct: 80,
-        gbpActions: '384 Total Aksi',
-        gbpSub: '361 Klik Rute • 15 Chat • 8 Telepon',
-        gbpRate: 'Action Rate 57,7% (+4,3 poin)',
-        gbpBarPct: 88,
-        postsCount: '16 / 31 Konten',
-        postsPct: '52%',
-        postsSub: 'Aktif tayang W3 (7) & W4 (9) • 16–30 Nov',
-        postsBarPct: 52
+    const REPORT_DATA = {
+      brand: "Vold Artisan",
+      location: "Ruko FC Purimas 2, Belian, Batam Kota, Batam",
+      agency: "Pertiwi Digital Studio",
+      periodTitle: "1–30 November 2026 (vs Baseline Oktober 2026)",
+      periods: {
+        FULL: {
+          label: "Full Nov 2026 (1–30 Nov)",
+          rating: "4,9 ★",
+          reviewsMain: "426 Ulasan",
+          reviewsDelta: "+269 ulasan baru (+171,3% vs Okt 157)",
+          reviewsSub: "Rating naik dari 4,7 ★ ke 4,9 ★ • Batam Kota",
+          reviewsBarPct: 100,
+
+          igMain: "6.833 Followers",
+          igBadge: "ER 1,12%",
+          igDelta: "+3 net growth • 52.936 Reach",
+          igSub: "2.603 Profile Visits • 420 Klik Bio • 439 Likes",
+          igBarPct: 76,
+
+          ttMain: "551 Followers",
+          ttBadge: "ER 3,44%",
+          ttDelta: "+59 (+12,0%) • 32.400 Video Views",
+          ttSub: "902 Likes • 157 Shares • Avg Watch 5,9 dtk",
+          ttBarPct: 88,
+
+          thMain: "454 Followers",
+          thBadge: "ER 1,72%",
+          thDelta: "+18 (+4,1%) • 5.771 Views",
+          thSub: "89 Likes • 10 Replies aktif (Komunitas Volks)",
+          thBarPct: 78,
+
+          gbpMain: "384 Total Aksi",
+          gbpBadge: "Action Rate 57,7%",
+          gbpDelta: "+4,3 poin vs Okt (53,4%) dari 665 Views",
+          gbpSub: "361 Klik Rute • 15 Chat • 8 Telepon • Tripadvisor Claimed",
+          gbpBarPct: 90,
+
+          postsMain: "16 / 31 Konten",
+          postsBadge: "52% Realisasi",
+          postsDelta: "Tayang efektif W3 (7) & W4 (9) • 16–29 Nov",
+          postsSub: "IG 7/17 (41%) • TikTok 4/8 (50%) • Threads 5/6 (83%)",
+          postsBarPct: 52
+        },
+        W1: {
+          label: "Minggu 1 (1–7 Nov 2026)",
+          rating: "4,8 ★",
+          reviewsMain: "273 Ulasan",
+          reviewsDelta: "+116 ulasan baru di Minggu 1",
+          reviewsSub: "Rating naik awal bulan ke 4,8 ★",
+          reviewsBarPct: 64,
+
+          igMain: "6.807 Followers",
+          igBadge: "ER 1,34%",
+          igDelta: "13.537 Reach (ER Tertinggi Bulanan)",
+          igSub: "645 Profile Visits • 84 Klik Link Bio",
+          igBarPct: 94,
+
+          ttMain: "520 Followers",
+          ttBadge: "ER 3,46%",
+          ttDelta: "9.500 Video Views • Watch Time 10,1 dtk",
+          ttSub: "Durasi tonton terpanjang sepanjang November",
+          ttBarPct: 83,
+
+          thMain: "445 Followers",
+          thBadge: "ER 1,41%",
+          thDelta: "1.349 Views • Komunitas Volks",
+          thSub: "Ditopang interaksi organik awal bulan",
+          thBarPct: 53,
+
+          gbpMain: "106 Total Aksi",
+          gbpBadge: "Action Rate 54,4%",
+          gbpDelta: "Dari 195 Google Business Views",
+          gbpSub: "99 Klik Rute • 4 Chat • 3 Telepon",
+          gbpBarPct: 85,
+
+          postsMain: "0 Konten Baru",
+          postsBadge: "Onboarding",
+          postsDelta: "Penyelarasan arahan kreatif & kalender",
+          postsSub: "Jangkauan W1 ditopang konten evergreen Oktober",
+          postsBarPct: 12
+        },
+        W2: {
+          label: "Minggu 2 (8–14 Nov 2026)",
+          rating: "4,8 ★",
+          reviewsMain: "294 Ulasan",
+          reviewsDelta: "+21 ulasan baru di Minggu 2",
+          reviewsSub: "Rating stabil 4,8 ★ menjelang 300 ulasan",
+          reviewsBarPct: 69,
+
+          igMain: "6.816 Followers",
+          igBadge: "ER 1,01%",
+          igDelta: "14.415 Reach (Puncak Reach IG)",
+          igSub: "651 Profile Visits • 118 Klik Link Bio",
+          igBarPct: 100,
+
+          ttMain: "530 Followers",
+          ttBadge: "ER 3,03%",
+          ttDelta: "11.400 Video Views (Puncak Views TikTok)",
+          ttSub: "Avg Watch Time 4,5 detik • +10 Followers",
+          ttBarPct: 100,
+
+          thMain: "448 Followers",
+          thBadge: "ER 1,59%",
+          thDelta: "881 Views • Komunitas Volks",
+          thSub: "Persiapan utas edukasi & interaksi W3",
+          thBarPct: 35,
+
+          gbpMain: "91 Total Aksi",
+          gbpBadge: "Action Rate 66,4%",
+          gbpDelta: "Dari 137 Google Business Views",
+          gbpSub: "86 Klik Rute • 3 Chat • 2 Telepon",
+          gbpBarPct: 95,
+
+          postsMain: "0 Konten Baru",
+          postsBadge: "Produksi",
+          postsDelta: "Finalisasi aset produksi untuk rilis W3–W4",
+          postsSub: "Jangkauan W2 ditopang konten evergreen Oktober",
+          postsBarPct: 24
+        },
+        W3: {
+          label: "Minggu 3 (15–21 Nov 2026)",
+          rating: "4,9 ★",
+          reviewsMain: "382 Ulasan",
+          reviewsDelta: "+88 ulasan baru • Rating naik ke 4,9 ★",
+          reviewsSub: "Tembus 4,9 ★ berkat gelombang ulasan positif",
+          reviewsBarPct: 90,
+
+          igMain: "6.816 Followers",
+          igBadge: "ER 1,23%",
+          igDelta: "11.607 Reach • Rilis 3 Konten IG Baru",
+          igSub: "434 Profile Visits • 73 Klik Link Bio",
+          igBarPct: 80,
+
+          ttMain: "540 Followers",
+          ttBadge: "ER 4,47%",
+          ttDelta: "4.700 Video Views (Puncak ER TikTok 4,47%)",
+          ttSub: "Rilis 1 Konten TikTok Baru • Watch 3,8 dtk",
+          ttBarPct: 86,
+
+          thMain: "454 Followers",
+          thBadge: "ER 2,52%",
+          thDelta: "2.540 Views (+188% vs W2) • 10 Replies",
+          thSub: "Puncak Views & ER Threads • Rilis 3 Post",
+          thBarPct: 100,
+
+          gbpMain: "83 Total Aksi",
+          gbpBadge: "Action Rate 62,4%",
+          gbpDelta: "Dari 133 Google Business Views",
+          gbpSub: "77 Klik Rute • 3 Chat • 3 Telepon",
+          gbpBarPct: 88,
+
+          postsMain: "7 Konten Baru",
+          postsBadge: "Rilis W3",
+          postsDelta: "Pembukaan tayang batch konten baru",
+          postsSub: "Instagram 3 • TikTok 1 • Threads 3",
+          postsBarPct: 75
+        },
+        W4: {
+          label: "Minggu 4 (22–30 Nov 2026)",
+          rating: "4,9 ★",
+          reviewsMain: "426 Ulasan",
+          reviewsDelta: "+44 ulasan baru • Total 426 Ulasan",
+          reviewsSub: "Rating bertahan solid di 4,9 ★",
+          reviewsBarPct: 100,
+
+          igMain: "6.833 Followers",
+          igBadge: "ER 0,92%",
+          igDelta: "13.377 Reach • +17 Followers IG",
+          igSub: "873 Profile Visits & 145 Klik Bio (Tertinggi)",
+          igBarPct: 93,
+
+          ttMain: "551 Followers",
+          ttBadge: "ER 3,40%",
+          ttDelta: "6.800 Video Views • +11 Followers",
+          ttSub: "Rilis 3 Konten TikTok Baru • Watch 3,7 dtk",
+          ttBarPct: 78,
+
+          thMain: "454 Followers",
+          thBadge: "ER 0,20%",
+          thDelta: "1.001 Views • Rilis 2 Konten Threads",
+          thSub: "Followers bertahan di 454 pengikut",
+          thBarPct: 40,
+
+          gbpMain: "104 Total Aksi",
+          gbpBadge: "Action Rate 52,0%",
+          gbpDelta: "Dari 200 Google Views (Puncak Views GBP)",
+          gbpSub: "99 Klik Rute • 5 Chat • 0 Telepon",
+          gbpBarPct: 92,
+
+          postsMain: "9 Konten Baru",
+          postsBadge: "Rilis W4",
+          postsDelta: "Akselerasi output tertinggi (9 konten/pekan)",
+          postsSub: "Instagram 4 • TikTok 3 • Threads 2",
+          postsBarPct: 95
+        }
       },
-      W1: {
-        label: 'Minggu 1 (1–7 Nov 2026)',
-        rating: '4,8 ★',
-        reviewsTotal: '273 Ulasan',
-        reviewsDelta: '+116 ulasan baru di Minggu 1',
-        reviewsBarPct: 64,
-        igFollowers: '6.807',
-        igGrowth: '+3 net',
-        igReach: '13.537',
-        igEr: '1,3%',
-        igSub: '645 Profile Visits • 84 Klik Bio',
-        igBarPct: 84,
-        ttFollowers: '520',
-        ttGrowth: '+6 net',
-        ttViews: '9.500',
-        ttEr: '3,5%',
-        ttSub: '247 Likes • 45 Shares • Watch 10,1 dtk',
-        ttBarPct: 83,
-        thFollowers: '445',
-        thGrowth: '+5 net',
-        thViews: '1.349',
-        thEr: '1,4%',
-        thSub: '19 Likes • Jangkauan konten evergreen',
-        thBarPct: 51,
-        gbpActions: '106 Total Aksi',
-        gbpSub: '99 Klik Rute • 4 Chat • 3 Telepon',
-        gbpRate: 'Action Rate 54,4% (195 Search Views)',
-        gbpBarPct: 82,
-        postsCount: '0 Konten Baru',
-        postsPct: 'Onboarding',
-        postsSub: 'Penyelarasan arahan kreatif & jadwal produksi',
-        postsBarPct: 12
-      },
-      W2: {
-        label: 'Minggu 2 (8–14 Nov 2026)',
-        rating: '4,8 ★',
-        reviewsTotal: '294 Ulasan',
-        reviewsDelta: '+21 ulasan baru di Minggu 2',
-        reviewsBarPct: 69,
-        igFollowers: '6.816',
-        igGrowth: '+9 net',
-        igReach: '14.415',
-        igEr: '1,0%',
-        igSub: '651 Profile Visits • 118 Klik Bio',
-        igBarPct: 90,
-        ttFollowers: '530',
-        ttGrowth: '+10 net',
-        ttViews: '11.400',
-        ttEr: '3,0%',
-        ttSub: '290 Likes • 43 Shares • Puncak Views Mingguan',
-        ttBarPct: 95,
-        thFollowers: '448',
-        thGrowth: '+3 net',
-        thViews: '881',
-        thEr: '1,6%',
-        thSub: '14 Likes • Persiapan rilis utas W3',
-        thBarPct: 35,
-        gbpActions: '91 Total Aksi',
-        gbpSub: '86 Klik Rute • 3 Chat • 2 Telepon',
-        gbpRate: 'Action Rate 66,4% (137 Search Views)',
-        gbpBarPct: 94,
-        postsCount: '0 Konten Baru',
-        postsPct: 'Produksi',
-        postsSub: 'Finalisasi aset visual & jadwal tayang W3–W4',
-        postsBarPct: 24
-      },
-      W3: {
-        label: 'Minggu 3 (15–21 Nov 2026)',
-        rating: '4,9 ★',
-        reviewsTotal: '382 Ulasan',
-        reviewsDelta: '+88 ulasan baru • Rating naik ke 4,9 ★',
-        reviewsBarPct: 90,
-        igFollowers: '6.816',
-        igGrowth: '0 net',
-        igReach: '11.607',
-        igEr: '1,2%',
-        igSub: '434 Profile Visits • 73 Klik Bio • 38 Shares',
-        igBarPct: 73,
-        ttFollowers: '540',
-        ttGrowth: '+10 net',
-        ttViews: '4.700',
-        ttEr: '4,5%',
-        ttSub: 'Puncak ER TikTok Bulanan (4,5%) • 168 Likes',
-        ttBarPct: 78,
-        thFollowers: '454',
-        thGrowth: '+6 net',
-        thViews: '2.540',
-        thEr: '2,5%',
-        thSub: 'Lonjakan +188% Views • 10 Replies aktif',
-        thBarPct: 92,
-        gbpActions: '83 Total Aksi',
-        gbpSub: '77 Klik Rute • 3 Chat • 3 Telepon',
-        gbpRate: 'Action Rate 62,4% (133 Search Views)',
-        gbpBarPct: 89,
-        postsCount: '7 Konten Baru',
-        postsPct: 'Rilis W3',
-        postsSub: '3 Instagram • 1 TikTok • 3 Threads',
-        postsBarPct: 75
-      },
-      W4: {
-        label: 'Minggu 4 (22–30 Nov 2026)',
-        rating: '4,9 ★',
-        reviewsTotal: '426 Ulasan',
-        reviewsDelta: '+44 ulasan baru • Total 426 Ulasan',
-        reviewsBarPct: 100,
-        igFollowers: '6.830',
-        igGrowth: '+14 net',
-        igReach: '11.564',
-        igEr: '0,9%',
-        igSub: '713 Profile Visits & 125 Klik Bio (Tertinggi)',
-        igBarPct: 76,
-        ttFollowers: '551',
-        ttGrowth: '+11 net',
-        ttViews: '4.700',
-        ttEr: '3,3%',
-        ttSub: 'Pertumbuhan followers tertinggi (+11 net)',
-        ttBarPct: 74,
-        thFollowers: '450',
-        thGrowth: 'Stabil',
-        thViews: '2.626',
-        thEr: '0,7%',
-        thSub: 'Puncak Views Threads Bulanan (2.626)',
-        thBarPct: 95,
-        gbpActions: '104 Total Aksi',
-        gbpSub: '99 Klik Rute • 5 Chat • 0 Telepon',
-        gbpRate: 'Action Rate 52,0% (200 Search Views)',
-        gbpBarPct: 86,
-        postsCount: '9 Konten Baru',
-        postsPct: 'Rilis W4',
-        postsSub: '4 Instagram • 3 TikTok • 2 Threads',
-        postsBarPct: 92
-      }
+      weeklySeries: [
+        {
+          key: "W1",
+          shortLabel: "Minggu 1",
+          dateRange: "1–7 Nov",
+          posts: 0,
+          postsNote: "0 Konten Baru",
+          igReach: 13537,
+          igFlw: "6.807",
+          igEr: "1,34%",
+          ttViews: 9500,
+          ttFlw: "520",
+          ttEr: "3,46%",
+          thViews: 1349,
+          thFlw: "445",
+          thEr: "1,41%",
+          gbpViews: 195,
+          gbpActions: 106,
+          gbpRating: "4,8 ★"
+        },
+        {
+          key: "W2",
+          shortLabel: "Minggu 2",
+          dateRange: "8–14 Nov",
+          posts: 0,
+          postsNote: "0 Konten Baru",
+          igReach: 14415,
+          igFlw: "6.816",
+          igEr: "1,01%",
+          ttViews: 11400,
+          ttFlw: "530",
+          ttEr: "3,03%",
+          thViews: 881,
+          thFlw: "448",
+          thEr: "1,59%",
+          gbpViews: 137,
+          gbpActions: 91,
+          gbpRating: "4,8 ★"
+        },
+        {
+          key: "W3",
+          shortLabel: "Minggu 3",
+          dateRange: "15–21 Nov",
+          posts: 7,
+          postsNote: "7 Konten (IG 3, TT 1, TH 3)",
+          igReach: 11607,
+          igFlw: "6.816",
+          igEr: "1,23%",
+          ttViews: 4700,
+          ttFlw: "540",
+          ttEr: "4,47%",
+          thViews: 2540,
+          thFlw: "454",
+          thEr: "2,52%",
+          gbpViews: 133,
+          gbpActions: 83,
+          gbpRating: "4,9 ★"
+        },
+        {
+          key: "W4",
+          shortLabel: "Minggu 4",
+          dateRange: "22–30 Nov",
+          posts: 9,
+          postsNote: "9 Konten (IG 4, TT 3, TH 2)",
+          igReach: 13377,
+          igFlw: "6.833",
+          igEr: "0,92%",
+          ttViews: 6800,
+          ttFlw: "551",
+          ttEr: "3,40%",
+          thViews: 1001,
+          thFlw: "454",
+          thEr: "0,20%",
+          gbpViews: 200,
+          gbpActions: 104,
+          gbpRating: "4,9 ★"
+        }
+      ]
     };
 
-    let activeSection = 'sec1';
+    let activeSection = "sec1";
     let fullReportView = false;
-    let activeWeek = 'FULL';
+    let activeWeek = "FULL";
 
     window.onload = function () {
       renderKpiCards();
       renderWeeklyChart();
+      renderWeeklyTable();
     };
 
     function selectSection(secId) {
       activeSection = secId;
       if (fullReportView) {
         fullReportView = false;
-        document.getElementById('full-view-label').textContent = 'All Sections / Full Report View';
-        document.getElementById('toggle-full-view-btn').className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#1C211C] text-[#F3EFE0] border border-[#2A3229] hover:border-[#6E9B5B] transition';
+        document.getElementById("full-view-label").textContent = "Semua Bagian / Full Report";
+        document.getElementById("toggle-full-view-btn").className = "inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-[#1C211C] text-[#F3EFE0] border border-[#F3EFE0]/15 hover:border-[#6E9B5B] transition";
       }
 
-      ['sec1', 'sec2', 'sec3', 'sec4'].forEach(id => {
+      ["sec1", "sec2", "sec3", "sec4"].forEach(id => {
         const panel = document.getElementById(`section-${id}`);
         const tab = document.getElementById(`nav-tab-${id}`);
         if (id === secId) {
-          panel.classList.remove('hidden');
-          tab.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-[#3E5932] text-[#F3EFE0] border border-[#6E9B5B]/50';
+          panel.classList.remove("hidden");
+          tab.className = "px-3 py-2 rounded-xl text-xs font-semibold transition bg-[#3E5932] text-[#F3EFE0] border border-[#6E9B5B]/50";
         } else {
-          panel.classList.add('hidden');
-          tab.className = 'px-3 py-1.5 rounded-xl text-xs font-medium transition bg-[#161A16] text-[#A8A69B] border border-[#2A3229] hover:text-[#F3EFE0] hover:border-[#3E5932]';
+          panel.classList.add("hidden");
+          tab.className = "px-3 py-2 rounded-xl text-xs font-medium transition bg-[#161A16] text-[#A3AA9E] border border-[#F3EFE0]/10 hover:text-[#F3EFE0] hover:border-[#3E5932]";
         }
       });
     }
 
     function toggleFullReportView() {
       fullReportView = !fullReportView;
-      const btn = document.getElementById('toggle-full-view-btn');
-      const label = document.getElementById('full-view-label');
+      const btn = document.getElementById("toggle-full-view-btn");
+      const label = document.getElementById("full-view-label");
 
       if (fullReportView) {
-        ['sec1', 'sec2', 'sec3', 'sec4'].forEach(id => {
-          document.getElementById(`section-${id}`).classList.remove('hidden');
-          document.getElementById(`nav-tab-${id}`).className = 'px-3 py-1.5 rounded-xl text-xs font-medium transition bg-[#161A16] text-[#A8A69B] border border-[#2A3229] hover:text-[#F3EFE0] hover:border-[#3E5932]';
+        ["sec1", "sec2", "sec3", "sec4"].forEach(id => {
+          document.getElementById(`section-${id}`).classList.remove("hidden");
+          document.getElementById(`nav-tab-${id}`).className = "px-3 py-2 rounded-xl text-xs font-medium transition bg-[#161A16] text-[#A3AA9E] border border-[#F3EFE0]/10 hover:text-[#F3EFE0] hover:border-[#3E5932]";
         });
-        btn.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#D49A3A] text-[#0E100E] border border-[#D49A3A] transition';
-        label.textContent = 'Slide-by-Slide View';
-        showToast('Menampilkan seluruh bagian laporan (Full Report View).');
+        btn.className = "inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-[#D49A3A] text-[#0E100E] border border-[#D49A3A] transition";
+        label.textContent = "Mode Per Slide";
+        showToast("Menampilkan seluruh bagian laporan (Full Report).");
       } else {
         selectSection(activeSection);
-        showToast('Kembali ke tampilan navigasi per bagian.');
+        showToast("Kembali ke mode navigasi Per Slide.");
       }
     }
 
     function selectWeekFilter(weekKey) {
       activeWeek = weekKey;
-      ['FULL', 'W1', 'W2', 'W3', 'W4'].forEach(k => {
+      ["FULL", "W1", "W2", "W3", "W4"].forEach(k => {
         const pill = document.getElementById(`week-pill-${k}`);
         if (k === weekKey) {
-          pill.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold transition bg-[#D49A3A] text-[#0E100E]';
+          pill.className = "px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition bg-[#D49A3A] text-[#0E100E]";
         } else {
-          pill.className = 'px-2.5 py-1 rounded-lg text-[11px] font-medium transition bg-[#161A16] text-[#A8A69B] border border-[#2A3229] hover:text-[#F3EFE0]';
+          pill.className = "px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition bg-[#161A16] text-[#A3AA9E] border border-[#F3EFE0]/10 hover:text-[#F3EFE0]";
         }
       });
 
-      document.getElementById('active-period-indicator').textContent = `Menampilkan: ${DATA_BY_PERIOD[weekKey].label}`;
+      const periodLabel = REPORT_DATA.periods[weekKey].label;
+      const b1 = document.getElementById("active-period-badge-1");
+      const b2 = document.getElementById("active-period-badge-2");
+      if (b1) b1.textContent = `Periode Aktif: ${periodLabel}`;
+      if (b2) b2.textContent = `Periode Aktif: ${periodLabel}`;
+
       renderKpiCards();
       renderWeeklyChart();
+      renderWeeklyTable();
     }
 
     function renderKpiCards() {
-      const d = DATA_BY_PERIOD[activeWeek];
+      const d = REPORT_DATA.periods[activeWeek];
       const cards = [
         {
-          eyebrow: 'RATING & ULASAN GOOGLE',
+          eyebrow: "GOOGLE BUSINESS PROFILE",
           badge: d.rating,
-          badgeStyle: 'bg-[#3E5932]/45 text-[#6E9B5B] border-[#6E9B5B]/40',
-          mainVal: d.reviewsTotal,
+          badgeClass: "bg-[#D49A3A]/15 text-[#D49A3A] border-[#D49A3A]/40",
+          mainVal: d.reviewsMain,
           delta: d.reviewsDelta,
-          deltaColor: 'text-[#6E9B5B]',
-          sub: 'Google Business Profile • Batam Kota',
-          barColor: 'bg-[#6E9B5B]',
+          deltaClass: "text-[#6E9B5B]",
+          sub: d.reviewsSub,
+          barClass: "bg-[#D49A3A]",
           barPct: d.reviewsBarPct
         },
         {
-          eyebrow: 'INSTAGRAM FOLLOWERS & REACH',
-          badge: `ER ${d.igEr}`,
-          badgeStyle: 'bg-[#1C211C] text-[#F3EFE0] border-[#2A3229]',
-          mainVal: `${d.igFollowers} Followers`,
-          delta: `${d.igGrowth} • ${d.igReach} Reach`,
-          deltaColor: 'text-[#D49A3A]',
-          sub: d.igSub,
-          barColor: 'bg-[#D49A3A]',
-          barPct: d.igBarPct
-        },
-        {
-          eyebrow: 'TIKTOK FOLLOWERS & VIEWS',
-          badge: `ER ${d.ttEr}`,
-          badgeStyle: 'bg-[#3E5932]/45 text-[#6E9B5B] border-[#6E9B5B]/40',
-          mainVal: `${d.ttFollowers} Followers`,
-          delta: `${d.ttGrowth} • ${d.ttViews} Video Views`,
-          deltaColor: 'text-[#6E9B5B]',
-          sub: d.ttSub,
-          barColor: 'bg-[#6E9B5B]',
-          barPct: d.ttBarPct
-        },
-        {
-          eyebrow: 'THREADS FOLLOWERS & VIEWS',
-          badge: `ER ${d.thEr}`,
-          badgeStyle: 'bg-[#1C211C] text-[#F3EFE0] border-[#2A3229]',
-          mainVal: `${d.thFollowers} Followers`,
-          delta: `${d.thGrowth} • ${d.thViews} Views`,
-          deltaColor: 'text-[#6E9B5B]',
-          sub: d.thSub,
-          barColor: 'bg-[#F3EFE0]',
-          barPct: d.thBarPct
-        },
-        {
-          eyebrow: 'KONVERSI AKSI GOOGLE PROFILE',
-          badge: 'GBP Actions',
-          badgeStyle: 'bg-[#3E5932]/45 text-[#6E9B5B] border-[#6E9B5B]/40',
-          mainVal: d.gbpActions,
-          delta: d.gbpRate,
-          deltaColor: 'text-[#6E9B5B]',
+          eyebrow: "KONVERSI LOKAL & DIREKTORI WISATA",
+          badge: d.gbpBadge,
+          badgeClass: "bg-[#3E5932]/45 text-[#6E9B5B] border-[#6E9B5B]/45",
+          mainVal: d.gbpMain,
+          delta: d.gbpDelta,
+          deltaClass: "text-[#6E9B5B]",
           sub: d.gbpSub,
-          barColor: 'bg-[#6E9B5B]',
+          barClass: "bg-[#6E9B5B]",
           barPct: d.gbpBarPct
         },
         {
-          eyebrow: 'REALISASI PUBLIKASI KONTEN BARU',
-          badge: d.postsPct,
-          badgeStyle: 'bg-[#D49A3A]/20 text-[#D49A3A] border-[#D49A3A]/40',
-          mainVal: d.postsCount,
-          delta: d.postsSub,
-          deltaColor: 'text-[#D49A3A]',
-          sub: 'Instagram (7/17) • TikTok (4/8) • Threads (5/6)',
-          barColor: 'bg-[#D49A3A]',
+          eyebrow: "INSTAGRAM (@VOLD.ARTISAN)",
+          badge: d.igBadge,
+          badgeClass: "bg-[#1C211C] text-[#F3EFE0] border-[#F3EFE0]/15",
+          mainVal: d.igMain,
+          delta: d.igDelta,
+          deltaClass: "text-[#D49A3A]",
+          sub: d.igSub,
+          barClass: "bg-[#D49A3A]",
+          barPct: d.igBarPct
+        },
+        {
+          eyebrow: "TIKTOK (@VOLD.ARTISAN)",
+          badge: d.ttBadge,
+          badgeClass: "bg-[#3E5932]/45 text-[#6E9B5B] border-[#6E9B5B]/45",
+          mainVal: d.ttMain,
+          delta: d.ttDelta,
+          deltaClass: "text-[#6E9B5B]",
+          sub: d.ttSub,
+          barClass: "bg-[#6E9B5B]",
+          barPct: d.ttBarPct
+        },
+        {
+          eyebrow: "THREADS (KOMUNITAS VOLKS)",
+          badge: d.thBadge,
+          badgeClass: "bg-[#1C211C] text-[#F3EFE0] border-[#F3EFE0]/15",
+          mainVal: d.thMain,
+          delta: d.thDelta,
+          deltaClass: "text-[#6E9B5B]",
+          sub: d.thSub,
+          barClass: "bg-[#F3EFE0]",
+          barPct: d.thBarPct
+        },
+        {
+          eyebrow: "REALISASI PUBLIKASI KONTEN BARU",
+          badge: d.postsBadge,
+          badgeClass: "bg-[#D49A3A]/15 text-[#D49A3A] border-[#D49A3A]/40",
+          mainVal: d.postsMain,
+          delta: d.postsDelta,
+          deltaClass: "text-[#D49A3A]",
+          sub: d.postsSub,
+          barClass: "bg-[#D49A3A]",
           barPct: d.postsBarPct
         }
       ];
 
-      document.getElementById('kpi-cards-grid').innerHTML = cards.map(c => `
-        <div class="vold-surface rounded-2xl p-5 flex flex-col justify-between space-y-3 hover:border-[#3E5932] transition">
+      document.getElementById("kpi-cards-grid").innerHTML = cards.map(c => `
+        <div class="vold-surface rounded-2xl p-5 flex flex-col justify-between space-y-3 hover:border-[#6E9B5B]/45 transition">
           <div>
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#A8A69B]">${c.eyebrow}</span>
-              <span class="font-metric text-[11px] font-bold px-2 py-0.5 rounded border ${c.badgeStyle}">${c.badge}</span>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#A3AA9E]">${c.eyebrow}</span>
+              <span class="font-metric text-[11px] font-bold px-2 py-0.5 rounded border ${c.badgeClass}">${c.badge}</span>
             </div>
             <p class="font-metric text-2xl font-bold text-[#F3EFE0] mt-2 tracking-tight">
               ${c.mainVal}
             </p>
-            <p class="font-metric text-xs font-medium mt-1 ${c.deltaColor}">
+            <p class="font-metric text-xs font-medium mt-1 ${c.deltaClass}">
               ${c.delta}
             </p>
           </div>
 
-          <div class="space-y-2 pt-2 border-t border-[#2A3229]">
+          <div class="space-y-2 pt-2 border-t border-[#F3EFE0]/10">
             <div class="w-full h-1.5 bg-[#0E100E] rounded-full overflow-hidden">
-              <div class="progress-fill h-full ${c.barColor} rounded-full" style="width: ${c.barPct}%"></div>
+              <div class="progress-fill h-full ${c.barClass} rounded-full" style="width: ${c.barPct}%"></div>
             </div>
-            <p class="text-[11px] text-[#A8A69B]">${c.sub}</p>
+            <p class="text-[11px] text-[#A3AA9E]">${c.sub}</p>
           </div>
         </div>
-      `).join('');
+      `).join("");
     }
 
     function renderWeeklyChart() {
-      const weeks = [
-        { key: 'W1', label: 'Minggu 1 (1–7 Nov)', posts: '0 Konten Baru' },
-        { key: 'W2', label: 'Minggu 2 (8–14 Nov)', posts: '0 Konten Baru' },
-        { key: 'W3', label: 'Minggu 3 (15–21 Nov)', posts: '7 Konten Baru' },
-        { key: 'W4', label: 'Minggu 4 (22–30 Nov)', posts: '9 Konten Baru' }
-      ];
-
-      const igReach = [13537, 14415, 11607, 11564];
-      const ttViews = [9500, 11400, 4700, 4700];
-      const thViews = [1349, 881, 2540, 2626];
-      const gbpSearch = [195, 137, 133, 200];
-
-      const W = 780, H = 265, padL = 48, padR = 48, padT = 26, padB = 42;
+      const series = REPORT_DATA.weeklySeries;
+      const W = 800, H = 275, padL = 48, padR = 48, padT = 30, padB = 46;
       const chartW = W - padL - padR;
       const chartH = H - padT - padB;
       const maxSocial = 16000;
@@ -1271,11 +1213,11 @@
       const ySoc = val => padT + chartH - (val / maxSocial) * chartH;
       const yGbp = val => padT + chartH - (val / maxGbp) * chartH;
 
-      let grid = '';
+      let grid = "";
       [0, 4000, 8000, 12000, 16000].forEach(v => {
         const y = ySoc(v);
-        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#2A3229" stroke-dasharray="3 3" />`;
-        grid += `<text x="${padL - 8}" y="${y + 3}" text-anchor="end" fill="#A8A69B" font-family="JetBrains Mono" font-size="10">${v === 0 ? '0' : (v / 1000) + 'k'}</text>`;
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(243,239,224,0.10)" stroke-dasharray="3 3" />`;
+        grid += `<text x="${padL - 8}" y="${y + 3}" text-anchor="end" fill="#A3AA9E" font-family="JetBrains Mono" font-size="10">${v === 0 ? "0" : (v / 1000) + "k"}</text>`;
       });
 
       [0, 120, 240].forEach(v => {
@@ -1284,82 +1226,122 @@
       });
 
       const groupW = chartW / 4;
-      // Highlight zone for W3–W4 new content launch
-      const launchZoneX = padL + groupW * 2 + 6;
-      const launchZoneW = groupW * 2 - 12;
-      let zoneHtml = `
-        <rect x="${launchZoneX}" y="${padT - 8}" width="${launchZoneW}" height="${chartH + 12}" rx="10" fill="#3E5932" fill-opacity="0.18" stroke="#6E9B5B" stroke-opacity="0.35" stroke-dasharray="4 3" />
-        <text x="${launchZoneX + launchZoneW / 2}" y="${padT + 6}" text-anchor="middle" fill="#6E9B5B" font-family="Plus Jakarta Sans" font-size="10" font-weight="600">Periode Tayang 16 Konten Baru (W3–W4)</text>
+      const launchX = padL + groupW * 2 + 6;
+      const launchW = groupW * 2 - 12;
+
+      const launchZone = `
+        <rect x="${launchX}" y="${padT - 10}" width="${launchW}" height="${chartH + 14}" rx="10" fill="#3E5932" fill-opacity="0.22" stroke="#6E9B5B" stroke-opacity="0.45" stroke-dasharray="4 3" />
+        <text x="${launchX + launchW / 2}" y="${padT + 5}" text-anchor="middle" fill="#6E9B5B" font-family="Plus Jakarta Sans" font-size="10" font-weight="600">Periode Tayang 16 Konten Baru (W3: 7 • W4: 9)</text>
       `;
 
-      let bars = '';
+      let bars = "";
       let gbpPts = [];
-      let gbpDots = '';
+      let gbpDots = "";
 
-      weeks.forEach((w, i) => {
+      series.forEach((w, i) => {
         const cx = padL + groupW * i + groupW / 2;
         const isSelected = activeWeek === w.key;
-        const opacity = (activeWeek === 'FULL' || isSelected) ? '1' : '0.35';
+        const opacity = (activeWeek === "FULL" || isSelected) ? "1" : "0.32";
         const bw = 20;
 
         if (isSelected) {
-          bars += `<rect x="${padL + groupW * i + 8}" y="${padT - 6}" width="${groupW - 16}" height="${chartH + 10}" rx="8" fill="#D49A3A" fill-opacity="0.10" stroke="#D49A3A" stroke-opacity="0.45" />`;
+          bars += `<rect x="${padL + groupW * i + 8}" y="${padT - 6}" width="${groupW - 16}" height="${chartH + 10}" rx="8" fill="#D49A3A" fill-opacity="0.12" stroke="#D49A3A" stroke-opacity="0.55" />`;
         }
 
         // IG Reach Bar
-        const hIg = (igReach[i] / maxSocial) * chartH;
-        bars += `<rect x="${cx - 33}" y="${ySoc(igReach[i])}" width="${bw}" height="${hIg}" rx="4" fill="#6E9B5B" opacity="${opacity}" class="cursor-pointer hover:brightness-110 transition" onmousemove="showTip(event, '${w.label} • IG Reach: ${igReach[i].toLocaleString('id-ID')}')" onmouseleave="hideTip()" />`;
+        const hIg = (w.igReach / maxSocial) * chartH;
+        bars += `<rect x="${cx - 33}" y="${ySoc(w.igReach)}" width="${bw}" height="${hIg}" rx="4" fill="#6E9B5B" opacity="${opacity}" class="cursor-pointer hover:brightness-110 transition" onmousemove="showTip(event, '${w.shortLabel} (${w.dateRange}) • IG Reach: ${w.igReach.toLocaleString("id-ID")} (ER ${w.igEr})')" onmouseleave="hideTip()" />`;
 
         // TikTok Views Bar
-        const hTt = (ttViews[i] / maxSocial) * chartH;
-        bars += `<rect x="${cx - 10}" y="${ySoc(ttViews[i])}" width="${bw}" height="${hTt}" rx="4" fill="#D49A3A" opacity="${opacity}" class="cursor-pointer hover:brightness-110 transition" onmousemove="showTip(event, '${w.label} • TikTok Views: ${ttViews[i].toLocaleString('id-ID')}')" onmouseleave="hideTip()" />`;
+        const hTt = (w.ttViews / maxSocial) * chartH;
+        bars += `<rect x="${cx - 10}" y="${ySoc(w.ttViews)}" width="${bw}" height="${hTt}" rx="4" fill="#D49A3A" opacity="${opacity}" class="cursor-pointer hover:brightness-110 transition" onmousemove="showTip(event, '${w.shortLabel} (${w.dateRange}) • TikTok Views: ${w.ttViews.toLocaleString("id-ID")} (ER ${w.ttEr})')" onmouseleave="hideTip()" />`;
 
         // Threads Views Bar
-        const hTh = (thViews[i] / maxSocial) * chartH;
-        bars += `<rect x="${cx + 13}" y="${ySoc(thViews[i])}" width="${bw}" height="${hTh}" rx="4" fill="#F3EFE0" opacity="${opacity}" class="cursor-pointer hover:brightness-110 transition" onmousemove="showTip(event, '${w.label} • Threads Views: ${thViews[i].toLocaleString('id-ID')}')" onmouseleave="hideTip()" />`;
+        const hTh = (w.thViews / maxSocial) * chartH;
+        bars += `<rect x="${cx + 13}" y="${ySoc(w.thViews)}" width="${bw}" height="${hTh}" rx="4" fill="#F3EFE0" opacity="${opacity}" class="cursor-pointer hover:brightness-110 transition" onmousemove="showTip(event, '${w.shortLabel} (${w.dateRange}) • Threads Views: ${w.thViews.toLocaleString("id-ID")} (ER ${w.thEr})')" onmouseleave="hideTip()" />`;
 
-        // GBP Search Views Line & Dot
-        const gy = yGbp(gbpSearch[i]);
+        // GBP Search Views Line & Dots
+        const gy = yGbp(w.gbpViews);
         gbpPts.push(`${cx},${gy}`);
-        gbpDots += `<circle cx="${cx}" cy="${gy}" r="5" fill="#161A16" stroke="#D49A3A" stroke-width="2.5" opacity="${opacity}" class="cursor-pointer" onmousemove="showTip(event, '${w.label} • Google Search Views: ${gbpSearch[i]} views')" onmouseleave="hideTip()" />`;
-        gbpDots += `<text x="${cx}" y="${gy - 10}" text-anchor="middle" fill="#D49A3A" font-family="JetBrains Mono" font-size="10" font-weight="700" opacity="${opacity}">${gbpSearch[i]}</text>`;
+        gbpDots += `<circle cx="${cx}" cy="${gy}" r="5" fill="#161A16" stroke="#D49A3A" stroke-width="2.5" opacity="${opacity}" class="cursor-pointer" onmousemove="showTip(event, '${w.shortLabel} (${w.dateRange}) • GBP Views: ${w.gbpViews} | Aksi: ${w.gbpActions}')" onmouseleave="hideTip()" />`;
+        gbpDots += `<text x="${cx}" y="${gy - 10}" text-anchor="middle" fill="#D49A3A" font-family="JetBrains Mono" font-size="10" font-weight="700" opacity="${opacity}">${w.gbpViews}</text>`;
 
         // X Axis Labels
-        bars += `<text x="${cx}" y="${H - 22}" text-anchor="middle" fill="${isSelected ? '#D49A3A' : '#F3EFE0'}" font-family="Plus Jakarta Sans" font-size="11" font-weight="600">${w.label}</text>`;
-        bars += `<text x="${cx}" y="${H - 8}" text-anchor="middle" fill="#A8A69B" font-family="JetBrains Mono" font-size="9.5">${w.posts}</text>`;
+        bars += `<text x="${cx}" y="${H - 24}" text-anchor="middle" fill="${isSelected ? "#D49A3A" : "#F3EFE0"}" font-family="Plus Jakarta Sans" font-size="11" font-weight="600">${w.shortLabel} (${w.dateRange})</text>`;
+        bars += `<text x="${cx}" y="${H - 9}" text-anchor="middle" fill="${w.posts > 0 ? "#6E9B5B" : "#A3AA9E"}" font-family="JetBrains Mono" font-size="9.5" font-weight="${w.posts > 0 ? "600" : "400"}">${w.postsNote}</text>`;
       });
 
-      document.getElementById('weekly-chart-container').innerHTML = `
-        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto min-w-[600px]">
+      document.getElementById("weekly-chart-container").innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto min-w-[620px]">
           ${grid}
-          ${zoneHtml}
+          ${launchZone}
           ${bars}
-          <polyline fill="none" stroke="#D49A3A" stroke-width="2.2" stroke-dasharray="4 2" points="${gbpPts.join(' ')}" />
+          <polyline fill="none" stroke="#D49A3A" stroke-width="2.2" stroke-dasharray="4 2" points="${gbpPts.join(" ")}" />
           ${gbpDots}
         </svg>
       `;
     }
 
+    function renderWeeklyTable() {
+      const rows = REPORT_DATA.weeklySeries.map(w => {
+        const isSelected = activeWeek === w.key;
+        const rowBg = isSelected ? "bg-[#3E5932]/25" : "hover:bg-[#1C211C]/75";
+        return `
+          <tr class="${rowBg} transition cursor-pointer" onclick="selectWeekFilter('${w.key}')">
+            <td class="py-3 px-4 font-sans font-semibold text-[#F3EFE0]">
+              ${w.shortLabel} <span class="text-[#A3AA9E] font-normal">(${w.dateRange})</span>
+            </td>
+            <td class="py-3 px-3 text-right ${w.posts > 0 ? "text-[#6E9B5B] font-bold" : "text-[#A3AA9E]"}">
+              ${w.posts} konten
+            </td>
+            <td class="py-3 px-3 text-right text-[#F3EFE0]">
+              ${w.igReach.toLocaleString("id-ID")} <span class="text-[#A3AA9E]">/ ${w.igFlw} /</span> <span class="text-[#6E9B5B]">${w.igEr}</span>
+            </td>
+            <td class="py-3 px-3 text-right text-[#F3EFE0]">
+              ${w.ttViews.toLocaleString("id-ID")} <span class="text-[#A3AA9E]">/ ${w.ttFlw} /</span> <span class="text-[#D49A3A]">${w.ttEr}</span>
+            </td>
+            <td class="py-3 px-3 text-right text-[#F3EFE0]">
+              ${w.thViews.toLocaleString("id-ID")} <span class="text-[#A3AA9E]">/ ${w.thFlw} /</span> <span class="text-[#6E9B5B]">${w.thEr}</span>
+            </td>
+            <td class="py-3 px-4 text-right text-[#F3EFE0]">
+              ${w.gbpViews} views <span class="text-[#A3AA9E]">/</span> ${w.gbpActions} aksi <span class="text-[#A3AA9E]">/</span> <span class="text-[#D49A3A] font-bold">${w.gbpRating}</span>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("weekly-table-body").innerHTML = rows + `
+        <tr class="bg-[#1C211C] font-bold text-[#F3EFE0]">
+          <td class="py-3 px-4 font-sans">Total / Akhir Nov 2026</td>
+          <td class="py-3 px-3 text-right text-[#D49A3A]">16 / 31 (52%)</td>
+          <td class="py-3 px-3 text-right">52.936 <span class="text-[#A3AA9E] font-normal">/ 6.833 /</span> <span class="text-[#6E9B5B]">1,12%</span></td>
+          <td class="py-3 px-3 text-right">32.400 <span class="text-[#A3AA9E] font-normal">/ 551 /</span> <span class="text-[#D49A3A]">3,44%</span></td>
+          <td class="py-3 px-3 text-right">5.771 <span class="text-[#A3AA9E] font-normal">/ 454 /</span> <span class="text-[#6E9B5B]">1,72%</span></td>
+          <td class="py-3 px-4 text-right">665 views <span class="text-[#A3AA9E] font-normal">/</span> 384 aksi <span class="text-[#A3AA9E] font-normal">/</span> <span class="text-[#D49A3A]">4,9 ★</span></td>
+        </tr>
+      `;
+    }
+
     function showTip(evt, text) {
-      const tip = document.getElementById('chart-tooltip');
+      const tip = document.getElementById("chart-tooltip");
       tip.textContent = text;
       tip.style.left = `${evt.clientX + 12}px`;
-      tip.style.top = `${evt.clientY - 30}px`;
-      tip.classList.remove('hidden');
+      tip.style.top = `${evt.clientY - 32}px`;
+      tip.classList.remove("hidden");
     }
 
     function hideTip() {
-      document.getElementById('chart-tooltip').classList.add('hidden');
+      document.getElementById("chart-tooltip").classList.add("hidden");
     }
 
     function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-message').textContent = msg;
-      toast.classList.remove('translate-y-20', 'opacity-0');
-      clearTimeout(window._t);
-      window._t = setTimeout(() => {
-        toast.classList.add('translate-y-20', 'opacity-0');
-      }, 2800);
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-message").textContent = msg;
+      toast.classList.remove("translate-y-20", "opacity-0");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add("translate-y-20", "opacity-0");
+      }, 2600);
     }
   </script>
 </body>
